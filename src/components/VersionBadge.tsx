@@ -1,8 +1,8 @@
 const VersionBadge = () => {
   return (
     <div 
-      className="fixed top-4 right-4 z-50 bg-slate-900/90 backdrop-blur-sm border border-slate-700/50 rounded px-2.5 py-1 text-xs font-mono text-slate-300 hover:text-cyan-400 transition-colors cursor-default"
-      title="v2.5.0 - Sticky footer fix"
+      className="fixed top-4 right-4 z-[9999] bg-slate-900/95 backdrop-blur-sm border border-slate-600 rounded px-3 py-1.5 text-xs font-mono text-slate-200 hover:text-cyan-300 transition-colors cursor-default shadow-lg"
+      title="Current deployment version"
     >
       v2.5.0
     </div>
