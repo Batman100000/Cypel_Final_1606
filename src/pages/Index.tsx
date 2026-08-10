@@ -34,18 +34,20 @@ const Index = () => {
   }, []);
 
   return (
-    <div className="relative">
+    <div className="relative flex flex-col">
       <ScrollFX />
       <motion.div
         className="fixed top-0 left-0 right-0 h-1 bg-accent origin-left z-50"
         style={{ scaleX }}
       />
       <Header />
-      <Hero />
-      <AboutCypel />
-      <About />
-      <Projects />
-      <Contact />
+      <div className="flex-1">
+        <Hero />
+        <AboutCypel />
+        <About />
+        <Projects />
+        <Contact />
+      </div>
       <Footer />
     </div>
   );

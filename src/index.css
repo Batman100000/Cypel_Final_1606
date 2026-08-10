@@ -55,18 +55,29 @@
 }
 
 @layer base {
+  html {
+    height: 100%;
+  }
+
   * {
     @apply border-border;
   }
 
   body {
     @apply bg-background text-foreground antialiased;
+    height: 100%;
     font-feature-settings: "rlig" 1, "calt" 1;
     background-image:
       radial-gradient(circle at 20% 0%, hsl(190 95% 55% / 0.12), transparent 50%),
       radial-gradient(circle at 80% 50%, hsl(270 95% 65% / 0.10), transparent 50%),
       radial-gradient(circle at 50% 100%, hsl(330 90% 60% / 0.08), transparent 50%);
     background-attachment: fixed;
+  }
+
+  #root {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
   }
 }
 
