@@ -6,6 +6,7 @@ import Projects from "../components/Projects";
 import Contact from "../components/Contact";
 import Footer from "../components/Footer";
 import ScrollFX from "../components/ScrollFX";
+import VersionBadge from "../components/VersionBadge";
 import { useEffect } from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
 
@@ -36,6 +37,7 @@ const Index = () => {
   return (
     <div className="relative flex flex-col">
       <ScrollFX />
+      <VersionBadge />
       <motion.div
         className="fixed top-0 left-0 right-0 h-1 bg-accent origin-left z-50"
         style={{ scaleX }}
