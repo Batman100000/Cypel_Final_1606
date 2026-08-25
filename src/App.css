@@ -1,8 +1,33 @@
 #root {
-  max-width: 1280px;
+  max-width: 100%;
   margin: 0 auto;
-  padding: 2rem;
+  padding: 0;
   text-align: center;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+/* Improve touch interactions */
+button, a {
+  -webkit-tap-highlight-color: transparent;
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* Optimize for mobile */
+@media (max-width: 640px) {
+  input, textarea, select {
+    font-size: 16px;
+    min-height: 44px;
+  }
 }
 
 .logo {

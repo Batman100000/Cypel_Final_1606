@@ -1,9 +1,5 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 
-/**
- * Global scroll-reactive background effects: drifting aurora blobs
- * and a slow rotating conic glow that respond to page scroll.
- */
 const ScrollFX = () => {
   const { scrollYProgress } = useScroll();
 
@@ -14,7 +10,7 @@ const ScrollFX = () => {
   const hue = useTransform(scrollYProgress, [0, 1], [0, 60]);
 
   return (
-    <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+    <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden hidden md:block">
       <motion.div
         style={{ y: y1 }}
         className="absolute -top-40 -left-40 w-[55vw] h-[55vw] rounded-full bg-cyan-500/8 blur-[120px]"

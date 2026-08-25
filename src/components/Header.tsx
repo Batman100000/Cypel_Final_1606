@@ -45,9 +45,9 @@ const Header = () => {
           : "bg-transparent"
       }`}
     >
-      <nav className="container mx-auto px-4 h-24 flex items-center justify-between">
-        <a href="#" className="flex items-center gap-4 group">
-          <motion.div className="relative w-16 h-16 md:w-20 md:h-20">
+      <nav className="container mx-auto px-3 sm:px-4 h-20 sm:h-24 flex items-center justify-between">
+        <a href="#" className="flex items-center gap-2 sm:gap-4 group">
+          <motion.div className="relative w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20">
             <motion.div
               animate={{ rotate: 360 }}
               transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
@@ -66,7 +66,7 @@ const Header = () => {
               className="w-full h-full object-cover rounded-full ring-2 ring-cyan-500/40 drop-shadow-[0_0_20px_rgba(34,211,238,0.4)]"
             />
           </motion.div>
-          <span className="font-display font-bold text-2xl md:text-3xl text-white tracking-tight hidden sm:inline">
+          <span className="font-display font-bold text-xl sm:text-2xl md:text-3xl text-white tracking-tight hidden sm:inline">
             Cypel<span className="text-cyan-400">.</span>
           </span>
         </a>
@@ -109,17 +109,17 @@ const Header = () => {
 
         <a
           href="#contact"
-          className="hidden md:inline-flex items-center px-4 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-semibold hover:shadow-[0_0_25px_hsl(var(--primary)/0.5)] transition-all"
+          className="hidden md:inline-flex items-center px-6 py-2.5 rounded-lg bg-primary text-primary-foreground text-sm font-semibold hover:shadow-[0_0_25px_hsl(var(--primary)/0.5)] transition-all"
         >
           Book a Call
         </a>
 
         <button
-          className="md:hidden p-2 text-foreground"
+          className="md:hidden p-2.5 text-foreground hover:bg-slate-800/30 rounded-lg transition-colors"
           onClick={() => setOpen((v) => !v)}
           aria-label="Toggle menu"
         >
-          {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          {open ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
         </button>
       </nav>
 
@@ -131,20 +131,20 @@ const Header = () => {
             exit={{ height: 0, opacity: 0 }}
             className="md:hidden overflow-hidden bg-slate-800/95 backdrop-blur-xl border-b border-slate-700/50"
           >
-            <ul className="container mx-auto px-4 py-4 flex flex-col gap-3">
+            <ul className="container mx-auto px-4 py-4 flex flex-col gap-1">
               {links.map((l) => (
                 <li key={l.label}>
                   {l.submenu ? (
                     <>
                       <button
                         onClick={() => setServiceOpen(!serviceOpen)}
-                        className="block py-2 text-slate-300 hover:text-cyan-400 transition-colors font-medium flex items-center gap-2 w-full"
+                        className="block py-3 px-2 text-slate-300 hover:text-cyan-400 hover:bg-slate-700/30 transition-colors font-medium flex items-center gap-2 w-full rounded-lg"
                       >
                         {l.label}
                         <ChevronDown className={`w-4 h-4 transition-transform ${serviceOpen ? "rotate-180" : ""}`} />
                       </button>
                       {serviceOpen && (
-                        <ul className="ml-4 mt-2 flex flex-col gap-2">
+                        <ul className="ml-4 mt-1 flex flex-col gap-1">
                           {serviceOptions.map((service) => (
                             <li key={service}>
                               <a
@@ -153,7 +153,7 @@ const Header = () => {
                                   setOpen(false);
                                   setServiceOpen(false);
                                 }}
-                                className="text-sm text-slate-400 hover:text-cyan-400 transition-colors"
+                                className="text-sm text-slate-400 hover:text-cyan-400 hover:bg-slate-700/20 py-2 px-2 rounded-lg block transition-colors"
                               >
                                 {service}
                               </a>
@@ -166,18 +166,18 @@ const Header = () => {
                     <a
                       href={l.href}
                       onClick={() => setOpen(false)}
-                      className="block py-2 text-slate-300 hover:text-cyan-400 transition-colors"
+                      className="block py-3 px-2 text-slate-300 hover:text-cyan-400 hover:bg-slate-700/30 transition-colors rounded-lg"
                     >
                       {l.label}
                     </a>
                   )}
                 </li>
               ))}
-              <li>
+              <li className="pt-2 border-t border-slate-700/30">
                 <a
                   href="#contact"
                   onClick={() => setOpen(false)}
-                  className="block py-2 text-cyan-400 font-semibold"
+                  className="block py-3 px-2 text-cyan-400 font-semibold hover:bg-slate-700/20 rounded-lg transition-colors"
                 >
                   Book a Call →
                 </a>
