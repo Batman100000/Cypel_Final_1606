@@ -1,8 +1,40 @@
 import { motion } from "framer-motion";
 import { Mail, Linkedin, Phone, MapPin, MessageCircle } from "lucide-react";
+import { useState } from "react";
 import HyperFrame from "./HyperFrame";
 
 const Contact = () => {
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    service: "",
+    message: "",
+  });
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+
+    if (!formData.name || !formData.email || !formData.service || !formData.message) {
+      alert("Please fill in all fields");
+      return;
+    }
+
+    const messageText = `*New Inquiry from Cypel Contact Form*\n\n*Name:* ${formData.name}\n*Email:* ${formData.email}\n*Service:* ${formData.service}\n*Message:* ${formData.message}`;
+    const encodedMessage = encodeURIComponent(messageText);
+    const whatsappUrl = `https://wa.me/972528373362?text=${encodedMessage}`;
+
+    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+    setFormData({ name: "", email: "", service: "", message: "" });
+  };
+
   return (
     <section id="contact" className="py-16 sm:py-24 md:py-32 relative overflow-hidden bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950">
       <div className="container mx-auto px-4 relative">
@@ -71,37 +103,48 @@ const Contact = () => {
                 <h3 className="text-lg sm:text-xl md:text-2xl font-display font-bold mb-4 sm:mb-6 text-white">Quick Inquiry</h3>
                 <form
                   className="space-y-3 sm:space-y-4"
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    window.open("https://www.linkedin.com/in/asaf-apelbaum", "_blank", "noopener,noreferrer");
-                  }}
+                  onSubmit={handleSubmit}
                 >
                   <input
                     type="text"
+                    name="name"
                     placeholder="Your Name"
+                    value={formData.name}
+                    onChange={handleInputChange}
                     className="w-full px-3 sm:px-4 py-2.5 sm:py-3 rounded-lg bg-slate-800/50 border border-slate-700/50 focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400/20 transition-all text-white placeholder:text-slate-400 text-sm"
                   />
                   <input
                     type="email"
+                    name="email"
                     placeholder="Email Address"
+                    value={formData.email}
+                    onChange={handleInputChange}
                     className="w-full px-3 sm:px-4 py-2.5 sm:py-3 rounded-lg bg-slate-800/50 border border-slate-700/50 focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400/20 transition-all text-white placeholder:text-slate-400 text-sm"
                   />
-                  <select className="w-full px-3 sm:px-4 py-2.5 sm:py-3 rounded-lg bg-slate-800/50 border border-slate-700/50 focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400/20 transition-all text-white text-sm">
+                  <select
+                    name="service"
+                    value={formData.service}
+                    onChange={handleInputChange}
+                    className="w-full px-3 sm:px-4 py-2.5 sm:py-3 rounded-lg bg-slate-800/50 border border-slate-700/50 focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400/20 transition-all text-white text-sm"
+                  >
                     <option value="">Select Service</option>
-                    <option value="vciso">vCISO Services</option>
-                    <option value="grc">GRC & Compliance</option>
-                    <option value="certifications">Security Certifications (SOC 2, ISO)</option>
-                    <option value="risk-assessment">Risk Assessment</option>
-                    <option value="dpo">DPO Services</option>
-                    <option value="tprm">Third-Party Risk Management</option>
-                    <option value="training">Security Awareness Training</option>
-                    <option value="ai">AI Security</option>
-                    <option value="ai-agents">Security AI Agents</option>
-                    <option value="ddq">DDQ & Security Questionnaires</option>
+                    <option value="vCISO Services">vCISO Services</option>
+                    <option value="GRC & Compliance">GRC & Compliance</option>
+                    <option value="Security Certifications (SOC 2, ISO)">Security Certifications (SOC 2, ISO)</option>
+                    <option value="Risk Assessment">Risk Assessment</option>
+                    <option value="DPO Services">DPO Services</option>
+                    <option value="Third-Party Risk Management">Third-Party Risk Management</option>
+                    <option value="Security Awareness Training">Security Awareness Training</option>
+                    <option value="AI Security">AI Security</option>
+                    <option value="Security AI Agents">Security AI Agents</option>
+                    <option value="DDQ & Security Questionnaires">DDQ & Security Questionnaires</option>
                   </select>
                   <textarea
+                    name="message"
                     placeholder="Tell me about your security needs..."
                     rows={3}
+                    value={formData.message}
+                    onChange={handleInputChange}
                     className="w-full px-3 sm:px-4 py-2.5 sm:py-3 rounded-lg bg-slate-800/50 border border-slate-700/50 focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400/20 transition-all resize-none text-white placeholder:text-slate-400 text-sm"
                   />
                   <motion.button
