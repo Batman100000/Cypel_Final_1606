@@ -19,6 +19,17 @@
   <meta name="theme-color" content="#fcfbfe">
   <link rel="preload" href="/fonts/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/assistant-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    window.__setTheme = function (dark) {
+      document.documentElement.classList.toggle("dark", dark);
+      document.querySelector('meta[name="theme-color"]').content = dark ? "#13071d" : "#fcfbfe";
+    };
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem("theme"); } catch (e) {}
+      window.__setTheme(saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches);
+    })();
+  </script>
 </head>
 
   <body>

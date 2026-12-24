@@ -22,6 +22,7 @@ const Hero = () => (
       </div>
 
       <div className="relative mx-auto mt-10 aspect-square w-full max-w-[26rem] md:mt-0 md:max-w-none">
+        <div aria-hidden="true" className="emblem-light absolute inset-[8%] rounded-full" />
         <CircuitTraces className="absolute left-1/2 top-1/2 w-[125%] max-w-none -translate-x-1/2 -translate-y-1/2 md:w-[130%]" />
         <img
           src={emblem}
@@ -29,7 +30,7 @@ const Hero = () => (
           width={470}
           height={450}
           fetchPriority="high"
-          className="absolute left-1/2 top-1/2 w-[62%] -translate-x-1/2 -translate-y-1/2"
+          className="emblem absolute left-1/2 top-1/2 w-[62%] -translate-x-1/2 -translate-y-1/2"
         />
       </div>
     </div>

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import mark from "@/assets/cypel-mark.webp";
+import ThemeToggle from "./ThemeToggle";
 import { NAV_LINKS, WHATSAPP_URL } from "@/lib/site";
 
 const Header = () => {
@@ -23,10 +24,10 @@ const Header = () => {
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background">
-      <div className="shell flex h-16 items-center justify-between gap-4 md:h-20">
+      <div className="shell flex h-16 items-center justify-between gap-2 md:h-20">
         <a href="#main" onClick={() => setOpen(false)} className="flex min-h-11 items-center gap-2.5">
-          <img src={mark} alt="" width={125} height={144} className="h-10 w-auto md:h-11" />
-          <span className="font-display text-xl font-bold tracking-tight md:text-2xl">Cypel</span>
+          <img src={mark} alt="" width={125} height={144} className="emblem h-10 w-auto md:h-11" />
+          <span className="font-display text-xl font-bold tracking-tight max-[359px]:sr-only md:text-2xl">Cypel</span>
         </a>
 
         <nav aria-label="Main" className="hidden md:block">
@@ -39,8 +40,9 @@ const Header = () => {
           </ul>
         </nav>
 
-        <div className="flex items-center gap-1">
-          <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary !min-h-11 !px-5 text-base">
+        <div className="flex items-center gap-1 md:gap-2">
+          <ThemeToggle />
+          <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary !min-h-11 !px-4 !text-base sm:!px-5">
             Book a call
           </a>
           <button

@@ -1,5 +1,6 @@
 import { Helmet } from "react-helmet-async";
-import { Link } from "react-router-dom";
+import LegalPage from "@/components/LegalPage";
+import { WHATSAPP_URL } from "@/lib/site";
 
 const Privacy = () => (
   <>
@@ -7,33 +8,65 @@ const Privacy = () => (
       <title>Privacy Note — Cypel</title>
       <meta name="description" content="Privacy policy and data practices for Cypel." />
       <link rel="canonical" href="https://cypel.io/privacy" />
-      <meta property="og:title" content="Privacy Note — Cypel" />
-      <meta property="og:description" content="Privacy policy and data practices for Cypel." />
-      <meta property="og:url" content="https://cypel.io/privacy" />
-      <meta property="og:type" content="website" />
     </Helmet>
-    <main className="min-h-dvh mx-auto w-full max-w-3xl px-5 py-10 sm:px-8 md:py-20">
-      <Link to="/" className="nav-link !px-0 text-primary">Back to homepage</Link>
-      <h1 className="section-title mt-6 mb-8">
-        Privacy Note
-      </h1>
-    <div className="space-y-5 text-lg leading-relaxed">
+    <LegalPage title="Privacy Note">
       <p>
-        Cypel respects your privacy. This website does not collect, store, or sell
-        personal data beyond what you voluntarily send us through the contact channels on the homepage.
+        <a href="#he" lang="he">לגרסה בעברית</a>
       </p>
       <p>
-        Information you provide (such as your name and message) is used solely to respond to your inquiry and
-        is not shared with third parties. We do not use tracking cookies or analytics that identify
-        you personally.
+        Cypel respects your privacy. This website is operated by Cypel (Asaf Apelbaum), which is responsible for
+        the personal data described here.
       </p>
+
+      <h2>What we collect</h2>
+      <ul>
+        <li><strong>When you contact us</strong> on WhatsApp, LinkedIn or by phone: the details you choose to send. Those services also process your data under their own policies.</li>
+        <li><strong>When you browse:</strong> our hosting provider, Vercel, processes technical data such as your IP address and browser type to deliver and secure the site.</li>
+        <li><strong>On your device:</strong> your light or dark theme choice, stored in your browser. It is not sent to us.</li>
+      </ul>
+      <p>We do not use advertising or analytics cookies, and we do not sell personal data.</p>
+
+      <h2>How we use it</h2>
       <p>
-        You may request access, correction, or deletion of any information you have submitted by
-        contacting us via the channels listed on the homepage.
+        We use the details you send only to answer your inquiry and provide the services you ask for. You have no legal
+        duty to give them, but without contact details we cannot reply. We keep them only as long as needed for
+        your inquiry and any work that follows, or as the law requires.
       </p>
-      <p className="text-muted-foreground text-sm">Last updated: {new Date().getFullYear()}</p>
-    </div>
-  </main>
+
+      <h2>Your rights</h2>
+      <p>
+        You may ask to see, correct or delete the information we hold about you. Contact Asaf Apelbaum
+        on <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">WhatsApp</a> or
+        at <a href="tel:+972528373362" className="whitespace-nowrap">+972 52-837-3362</a>.
+      </p>
+      <p className="legal-date">Last updated: December 24, 2026</p>
+
+      <section id="he" dir="rtl" lang="he" className="legal legal-alt">
+        <h2 className="legal-alt-title">מדיניות פרטיות</h2>
+        <p>
+          <bdi>Cypel</bdi> מכבדת את פרטיותך. האתר מופעל על ידי <bdi>Cypel</bdi> (אסף אפלבאום), האחראית על המידע האישי המתואר כאן.
+        </p>
+        <h3>איזה מידע נאסף</h3>
+        <ul>
+          <li><strong>בפנייה אלינו</strong> ב‑<bdi>WhatsApp</bdi>, ב‑<bdi>LinkedIn</bdi> או בטלפון: הפרטים שבחרת לשלוח. שירותים אלה מעבדים מידע גם לפי המדיניות שלהם.</li>
+          <li><strong>בגלישה באתר:</strong> ספקית האחסון שלנו, <bdi>Vercel</bdi>, מעבדת מידע טכני כמו כתובת <bdi>IP</bdi> וסוג דפדפן, לצורך הצגת האתר ואבטחתו.</li>
+          <li><strong>במכשיר שלך:</strong> הבחירה במצב בהיר או כהה נשמרת בדפדפן ואינה נשלחת אלינו.</li>
+        </ul>
+        <p>איננו משתמשים בעוגיות פרסום או ניתוח ואיננו מוכרים מידע אישי.</p>
+        <h3>איך משתמשים במידע</h3>
+        <p>
+          הפרטים משמשים רק למענה לפנייתך ולמתן השירותים שביקשת. אין חובה חוקית למסור אותם, אך בלי פרטי קשר לא נוכל לחזור אליך.
+          הם נשמרים רק כל עוד הם נחוצים לטיפול בפנייה ולעבודה שבעקבותיה, או כנדרש בחוק.
+        </p>
+        <h3>הזכויות שלך</h3>
+        <p>
+          אפשר לבקש לעיין במידע שנשמר עליך, לתקן אותו או למחוק אותו, בפנייה לאסף אפלבאום
+          ב‑<a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">WhatsApp</a> או
+          בטלפון <a href="tel:+972528373362" dir="ltr">052-837-3362</a>.
+        </p>
+        <p className="legal-date">עודכן לאחרונה: 24 בדצמבר 2026</p>
+      </section>
+    </LegalPage>
   </>
 );
 
