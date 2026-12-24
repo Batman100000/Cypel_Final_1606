@@ -12,7 +12,20 @@ const sectors = [
   { name: "SaaS & Technology", detail: "Growth-stage partners" },
 ];
 
-const certifications = ["SOC 2 Type 2", "ISO 27001/17/18", "PCI DSS Level 1", "CISO Certified"];
+const frameworks = [
+  { title: "Audits led", items: ["SOC 2 Type 2", "ISO 27001", "ISO 27017", "ISO 27018", "PCI DSS Level 1", "Cyber Essentials", "FedRAMP"] },
+  { title: "Regulatory programs directed", items: ["NIST", "SOX ITGC", "NYDFS", "FINRA"] },
+  { title: "Professional credentials", items: ["CISO Certified"] },
+];
+
+const experience = [
+  { title: "Board & executive reporting", description: "Established and chaired risk management and security committee reporting, translating technical risk into clear business ROI for the board." },
+  { title: "Third-party risk programs", description: "Built TPRM and vendor risk programs from the ground up, including an automated, enterprise-wide program with a custom in-house application." },
+  { title: "Incident & crisis readiness", description: "Designed formal incident response plans and crisis management workflows." },
+  { title: "Security go-to-market", description: "Built client trust and assurance frameworks that help win enterprise accounts, close due diligence, and accelerate deal cycles." },
+  { title: "PCI DSS Level 1 leadership", description: "Served as designated officer and led a 15-member cross-functional team, achieving and maintaining certification across global financial infrastructure." },
+  { title: "Infrastructure & cloud security", description: "Ran budget-managed initiatives in infrastructure hardening, cloud security posture management (CSPM), and active threat mitigation." },
+];
 
 const Results = () => (
   <section id="results" className="on-dark bg-deep py-20 text-deep-foreground md:py-32">
@@ -34,23 +47,40 @@ const Results = () => (
         ))}
       </ul>
 
-      <div className="mt-14 grid gap-14 border-t border-white/15 pt-14 md:mt-16 md:grid-cols-2 md:gap-16 md:pt-16">
+      <div className="mt-14 border-t border-white/15 pt-14 md:mt-16 md:pt-16">
+        <h3 className="font-display text-2xl font-bold tracking-tight md:text-3xl">Hands-on experience</h3>
+        <ul className="mt-8 grid gap-x-12 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
+          {experience.map((e) => (
+            <li key={e.title}>
+              <h4 className="text-xl font-bold">{e.title}</h4>
+              <p className="mt-2 leading-relaxed text-deep-muted">{e.description}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div className="mt-14 grid gap-14 border-t border-white/15 pt-14 md:mt-16 md:grid-cols-[1.4fr_1fr] md:gap-16 md:pt-16">
         <div>
-          <h3 className="font-display text-2xl font-bold tracking-tight">Industry experience</h3>
-          <ul className="mt-5 space-y-4">
+          <h3 className="font-display text-2xl font-bold tracking-tight md:text-3xl">Certifications & compliance</h3>
+          {frameworks.map((f) => (
+            <div key={f.title} className="mt-7">
+              <h4 className="text-lg font-semibold text-deep-muted">{f.title}</h4>
+              <ul className="mt-3 flex flex-wrap gap-2.5">
+                {f.items.map((i) => (
+                  <li key={i} className="rounded-full border border-white/30 px-4 py-2 font-semibold">{i}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <div>
+          <h3 className="font-display text-2xl font-bold tracking-tight md:text-3xl">Industry experience</h3>
+          <ul className="mt-7 space-y-4">
             {sectors.map((s) => (
               <li key={s.name}>
                 <div className="text-lg font-semibold">{s.name}</div>
                 <div className="text-deep-muted">{s.detail}</div>
               </li>
-            ))}
-          </ul>
-        </div>
-        <div>
-          <h3 className="font-display text-2xl font-bold tracking-tight">Certifications & compliance</h3>
-          <ul className="mt-5 flex flex-wrap gap-2.5">
-            {certifications.map((c) => (
-              <li key={c} className="rounded-full border border-white/30 px-4 py-2 font-semibold">{c}</li>
             ))}
           </ul>
         </div>
