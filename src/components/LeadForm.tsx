@@ -98,7 +98,7 @@ const LeadForm = () => {
           {errors.email && <p id="lead-email-error" className="field-error">{errors.email}</p>}
         </div>
         <div>
-          <label htmlFor="lead-topic" className="field-label">What do you need?</label>
+          <label htmlFor="lead-topic" className="field-label">Which service are you interested in?</label>
           <select id="lead-topic" name="topic" className="field">
             {TOPICS.map((t) => <option key={t}>{t}</option>)}
           </select>
