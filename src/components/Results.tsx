@@ -15,7 +15,7 @@ const sectors = [
 const frameworks = [
   { title: "Audits led", items: ["SOC 2 Type 2", "ISO 27001", "ISO 27017", "ISO 27018", "PCI DSS Level 1", "Cyber Essentials", "FedRAMP"] },
   { title: "Regulatory programs directed", items: ["NIST", "SOX ITGC", "NYDFS", "FINRA"] },
-  { title: "Professional credentials", items: ["CISO Certified"] },
+  { title: "Professional credentials", items: ["CISO Certified", "DPO – Data Privacy Officer"] },
 ];
 
 const experience = [

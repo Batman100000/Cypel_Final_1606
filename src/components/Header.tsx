@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { ChevronDown, Menu, X } from "lucide-react";
 import mark from "@/assets/cypel-mark.webp";
+import ServicesMenu from "./ServicesMenu";
 import ThemeToggle from "./ThemeToggle";
+import { SERVICE_GROUPS } from "@/lib/services";
 import { NAV_LINKS } from "@/lib/site";
 
 const Header = () => {
@@ -34,7 +36,7 @@ const Header = () => {
           <ul className="flex items-center gap-1 lg:gap-3">
             {NAV_LINKS.map((l) => (
               <li key={l.href}>
-                <a href={l.href} className="nav-link">{l.label}</a>
+                {l.href === "#services" ? <ServicesMenu /> : <a href={l.href} className="nav-link">{l.label}</a>}
               </li>
             ))}
           </ul>
@@ -67,9 +69,27 @@ const Header = () => {
         <ul className="shell flex flex-col py-6">
           {NAV_LINKS.map((l) => (
             <li key={l.href} className="border-b border-border last:border-0">
-              <a href={l.href} onClick={() => setOpen(false)} className="block py-5 font-display text-3xl font-semibold tracking-tight">
-                {l.label}
-              </a>
+              {l.href === "#services" ? (
+                <details className="group">
+                  <summary className="flex cursor-pointer list-none items-center justify-between py-5 font-display text-3xl font-semibold tracking-tight [&::-webkit-details-marker]:hidden">
+                    {l.label}
+                    <ChevronDown aria-hidden="true" className="h-7 w-7 text-primary transition-transform group-open:rotate-180" />
+                  </summary>
+                  <ul className="pb-4">
+                    {[...SERVICE_GROUPS, { id: "services", title: "See all services" }].map((g) => (
+                      <li key={g.id}>
+                        <a href={`#${g.id}`} onClick={() => setOpen(false)} className="flex min-h-12 items-center text-xl font-semibold text-muted-foreground">
+                          {g.title}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              ) : (
+                <a href={l.href} onClick={() => setOpen(false)} className="block py-5 font-display text-3xl font-semibold tracking-tight">
+                  {l.label}
+                </a>
+              )}
             </li>
           ))}
         </ul>
