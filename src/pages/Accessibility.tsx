@@ -1,6 +1,7 @@
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import LegalPage from "@/components/LegalPage";
+import { WHATSAPP_URL } from "@/lib/site";
 
 const Accessibility = () => (
   <>
@@ -37,9 +38,10 @@ const Accessibility = () => (
       <p>
         ספרו לנו באיזה עמוד מדובר, מה ניסיתם לעשות ובאיזה דפדפן או טכנולוגיה מסייעת השתמשתם, ונטפל בנושא בהקדם.
       </p>
-      <p>
-        <Link to="/contact">לטופס הפנייה</Link> (באנגלית, אפשר לכתוב בו בעברית)
-      </p>
+      <ul>
+        <li><Link to="/contact">לטופס הפנייה</Link> (באנגלית, אפשר לכתוב בו בעברית)</li>
+        <li><a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">לפנייה ב‑<bdi>WhatsApp</bdi></a></li>
+      </ul>
       <p className="legal-date">עודכן לאחרונה: 24 בדצמבר 2026</p>
     </LegalPage>
   </>
