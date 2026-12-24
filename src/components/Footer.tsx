@@ -6,7 +6,7 @@ const Footer = () => (
       <p>© {new Date().getFullYear()} Cypel. All rights reserved.</p>
       <nav aria-label="Legal" className="flex gap-6">
         <Link to="/privacy" className="nav-link !px-0">Privacy Note</Link>
-        <Link to="/accessibility" lang="he" className="nav-link !px-0">הצהרת נגישות</Link>
+        <Link to="/accessibility" className="nav-link !px-0">Accessibility</Link>
       </nav>
     </div>
   </footer>

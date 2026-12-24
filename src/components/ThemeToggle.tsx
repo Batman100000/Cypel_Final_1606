@@ -3,7 +3,7 @@ import { Moon, Sun } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 /** The initial theme is set by the inline script in index.html, before first paint. */
-const ThemeToggle = ({ className, labels = ["Dark theme", "Light theme"] }: { className?: string; labels?: [string, string] }) => {
+const ThemeToggle = ({ className }: { className?: string }) => {
   const [dark, setDark] = useState(() => document.documentElement.classList.contains("dark"));
 
   const toggle = () => {
@@ -17,7 +17,7 @@ const ThemeToggle = ({ className, labels = ["Dark theme", "Light theme"] }: { cl
     }
   };
 
-  const label = dark ? labels[1] : labels[0];
+  const label = dark ? "Light theme" : "Dark theme";
   const Icon = dark ? Sun : Moon;
 
   return (

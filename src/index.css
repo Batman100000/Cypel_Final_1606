@@ -266,14 +266,6 @@
     @apply font-semibold text-primary underline underline-offset-4;
   }
 
-  .legal-alt {
-    @apply !mt-16 border-t border-border pt-4;
-  }
-
-  .legal .legal-alt-title {
-    @apply text-3xl md:text-4xl;
-  }
-
   .legal-date {
     @apply text-base text-muted-foreground;
   }

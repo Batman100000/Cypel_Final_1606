@@ -6,43 +6,44 @@ import { WHATSAPP_URL } from "@/lib/site";
 const Accessibility = () => (
   <>
     <Helmet>
-      <title>הצהרת נגישות — Cypel</title>
-      <meta name="description" content="הצהרת נגישות של אתר Cypel — פרטי הנגשה, תקנים ודרכי יצירת קשר." />
+      <title>Accessibility Statement — Cypel</title>
+      <meta name="description" content="Accessibility statement for the Cypel website: what we did, the standards we follow and how to contact us." />
       <link rel="canonical" href="https://cypel-security.vercel.app/accessibility" />
     </Helmet>
-    <LegalPage title="הצהרת נגישות" hebrew>
+    <LegalPage title="Accessibility Statement">
       <p>
-        אתר Cypel פועל להנגשת תכניו עבור כלל הציבור, לרבות אנשים עם מוגבלות, בהתאם לחוק שוויון זכויות
-        לאנשים עם מוגבלות, התשנ״ח-1998, ולתקנות הנגישות.
+        Cypel works to make this website accessible to everyone, including people with disabilities, in line with
+        Israel's Equal Rights for Persons with Disabilities Law, 5758-1998, and its accessibility regulations.
       </p>
       <p>
-        אנו משקיעים מאמצים לעמוד בתקן הישראלי ת״י 5568 ברמת AA, המבוסס על הנחיות <bdi>WCAG</bdi> של ארגון <bdi>W3C</bdi>.
+        We make every effort to meet Israeli Standard 5568 at level AA, which is based on the W3C's WCAG guidelines.
       </p>
 
-      <h2>מה הונגש באתר</h2>
+      <h2>What we made accessible</h2>
       <ul>
-        <li>ניווט מלא במקלדת, עם סימון ברור של הרכיב הפעיל וקישור לדילוג ישיר לתוכן.</li>
-        <li>מבנה כותרות סמנטי ותיאורים חלופיים, לשימוש בקורא מסך.</li>
-        <li>ניגודיות צבעים מותאמת במצב בהיר ובמצב כהה, עם כפתור מעבר ביניהם.</li>
-        <li>תצוגה מותאמת לטלפון נייד ולהגדלת טקסט בדפדפן.</li>
-        <li>ביטול אנימציות כשמוגדרת במכשיר העדפה להפחתת תנועה.</li>
+        <li>Full keyboard navigation, with a clear focus indicator and a link that skips straight to the content.</li>
+        <li>Semantic headings and text alternatives for screen readers.</li>
+        <li>Suitable color contrast in light and dark mode, with a button to switch between them.</li>
+        <li>A layout that adapts to mobile phones and to larger text in the browser.</li>
+        <li>No animations when your device is set to reduce motion.</li>
       </ul>
 
-      <h2>מגבלות ידועות</h2>
+      <h2>Known limitations</h2>
       <p>
-        ייתכן שחלקים מסוימים באתר טרם הונגשו במלואם. קישורים לשירותים חיצוניים, כמו <bdi>WhatsApp</bdi> ו‑<bdi>LinkedIn</bdi>,
-        מובילים לאתרים שאינם בשליטתנו ונגישותם באחריות מפעיליהם.
+        Some parts of the site may not be fully accessible yet. Links to external services, such as WhatsApp and
+        LinkedIn, lead to sites we don't control, and their operators are responsible for their accessibility.
       </p>
 
-      <h2>נתקלתם בבעיה?</h2>
+      <h2>Found a problem?</h2>
       <p>
-        ספרו לנו באיזה עמוד מדובר, מה ניסיתם לעשות ובאיזה דפדפן או טכנולוגיה מסייעת השתמשתם, ונטפל בנושא בהקדם.
+        Tell us which page it was on, what you were trying to do, and which browser or assistive technology you used.
+        We will look into it as soon as we can.
       </p>
       <ul>
-        <li><Link to="/contact">לטופס הפנייה</Link> (באנגלית, אפשר לכתוב בו בעברית)</li>
-        <li><a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">לפנייה ב‑<bdi>WhatsApp</bdi></a></li>
+        <li><Link to="/contact">Contact form</Link></li>
+        <li><a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a></li>
       </ul>
-      <p className="legal-date">עודכן לאחרונה: 24 בדצמבר 2026</p>
+      <p className="legal-date">Last updated: December 24, 2026</p>
     </LegalPage>
   </>
 );
