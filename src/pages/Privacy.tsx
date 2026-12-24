@@ -14,7 +14,7 @@ const Privacy = () => (
         <a href="#he" lang="he">לגרסה בעברית</a>
       </p>
       <p>
-        Cypel respects your privacy. This website is operated by Cypel (Asaf Apelbaum), which is responsible for
+        Cypel respects your privacy. This website is operated by Cypel, which is responsible for
         the personal data described here.
       </p>
 
@@ -57,7 +57,7 @@ const Privacy = () => (
       <section id="he" dir="rtl" lang="he" className="legal legal-alt">
         <h2 className="legal-alt-title">מדיניות פרטיות</h2>
         <p>
-          <bdi>Cypel</bdi> מכבדת את פרטיותך. האתר מופעל על ידי <bdi>Cypel</bdi> (אסף אפלבאום), האחראית על המידע האישי המתואר כאן.
+          <bdi>Cypel</bdi> מכבדת את פרטיותך. האתר מופעל על ידי <bdi>Cypel</bdi>, האחראית על המידע האישי המתואר כאן.
         </p>
         <h3>איזה מידע נאסף</h3>
         <ul>
