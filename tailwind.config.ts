@@ -32,9 +32,9 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ["Inter", "system-ui", "sans-serif"],
-        display: ["Space Grotesk", "system-ui", "sans-serif"],
-        mono: ["JetBrains Mono", "monospace"],
+        sans: ["Assistant", "system-ui", "sans-serif"],
+        display: ["Montserrat", "Assistant", "system-ui", "sans-serif"],
+        mono: ["ui-monospace", "monospace"],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -45,7 +45,6 @@ export default {
         primary: {
           DEFAULT: "hsl(var(--primary))",
           foreground: "hsl(var(--primary-foreground))",
-          glow: "hsl(var(--primary-glow))",
         },
         secondary: {
           DEFAULT: "hsl(var(--secondary))",
@@ -62,7 +61,11 @@ export default {
         accent: {
           DEFAULT: "hsl(var(--accent))",
           foreground: "hsl(var(--accent-foreground))",
-          glow: "hsl(var(--accent-glow))",
+        },
+        deep: {
+          DEFAULT: "hsl(var(--deep))",
+          foreground: "hsl(var(--deep-foreground))",
+          muted: "hsl(var(--deep-muted))",
         },
         popover: {
           DEFAULT: "hsl(var(--popover))",
@@ -73,11 +76,11 @@ export default {
           foreground: "hsl(var(--card-foreground))",
         },
       },
+      minHeight: { 11: "2.75rem", 14: "3.5rem" },
       animation: {
         "fade-up": "fadeUp 0.6s ease-out forwards",
         "fade-down": "fadeDown 0.6s ease-out forwards",
         "pulse-slow": "pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite",
-        "float-orb": "float-orb 8s ease-in-out infinite",
       },
       keyframes: {
         fadeUp: {

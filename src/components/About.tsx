@@ -1,133 +1,60 @@
-import { motion } from "framer-motion";
-import { Shield, FileCheck, Users, Brain, Scale, Lock, UserCheck, BadgeCheck, ClipboardList, Bot, FileQuestion, Sparkles, Cpu, Globe, Fish, Presentation } from "lucide-react";
+const facts = [
+  { value: "15+", label: "years of experience" },
+  { value: "100+", label: "projects" },
+  { value: "24/7", label: "support" },
+];
 
-const About = () => {
-  const services = [
-    {
-      icon: Shield,
-      title: "vCISO Services",
-      description: "Strategic security leadership on-demand. Develop security roadmaps, manage risk posture, and provide executive-level guidance.",
-    },
-    {
-      icon: FileCheck,
-      title: "GRC & Compliance",
-      description: "Navigate complex regulatory frameworks including SOC 2, ISO 27001, PCI DSS, NIST, SOX ITGC, and NYDFS with zero-finding audits.",
-    },
-    {
-      icon: BadgeCheck,
-      title: "Security Certifications",
-      description: "Readiness and audit support for SOC 2 Type 2, ISO 27001, PCI DSS, and HIPAA compliance.",
-    },
-    {
-      icon: ClipboardList,
-      title: "Risk Assessment",
-      description: "Structured risk assessments aligned with NIST, ISO 31000, and industry frameworks — quantifying exposure and prioritizing remediation.",
-    },
-    {
-      icon: UserCheck,
-      title: "DPO Services",
-      description: "Outsourced Data Protection Officer for GDPR, CCPA, and Israeli Privacy Law compliance — privacy programs, DPIAs, and data subject rights.",
-    },
-    {
-      icon: Users,
-      title: "Third-Party Risk Management",
-      description: "Build and lead enterprise TPRM programs from the ground up, achieving significant cost savings and risk reduction.",
-    },
-    {
-      icon: Brain,
-      title: "Security Awareness Training",
-      description: "Design and implement innovative awareness programs that achieve measurable results — up to 80% phishing risk reduction.",
-    },
-    {
-      icon: Scale,
-      title: "Risk & Security Strategy",
-      description: "Strategic recommendations aligned with business objectives and growth plans, translating risk into board-level decisions.",
-    },
-    {
-      icon: Lock,
-      title: "AI Security",
-      description: "Navigate the evolving landscape of AI security, ensuring your organization leverages AI safely and compliantly.",
-    },
-    {
-      icon: Bot,
-      title: "Security AI Agents",
-      description: "Design, deploy, and govern AI agents for security operations — automating triage, compliance evidence, threat analysis, and risk workflows.",
-    },
-    {
-      icon: FileQuestion,
-      title: "DDQ & Security Questionnaires",
-      description: "Expert handling of Due Diligence Questionnaires, RFPs, and vendor security assessments — accurate, timely responses that accelerate sales cycles.",
-    },
-    {
-      icon: Sparkles,
-      title: "Secure AI Engineering",
-      description: "Rapid, AI-assisted product development — turning ideas into working software in days, not months, with security baked in from day one.",
-    },
-    {
-      icon: Cpu,
-      title: "AI Agents",
-      description: "Custom AI agents that automate workflows, handle repetitive tasks, and scale your team — designed, deployed, and governed responsibly.",
-    },
-    {
-      icon: Globe,
-      title: "Secure Websites",
-      description: "Beautiful, modern websites — landing pages, portfolios, and marketing sites that convert, with security and performance built in.",
-    },
-    {
-      icon: Fish,
-      title: "AI Phishing Campaigns",
-      description: "Realistic, AI-powered phishing simulations that adapt to your team — measure exposure, train in the moment, and shrink risk over time.",
-    },
-    {
-      icon: Presentation,
-      title: "Security Awareness Sessions",
-      description: "Engaging live sessions and workshops for teams and leadership — practical, story-driven, and tailored to your industry and threats.",
-    },
-  ];
+const values = [
+  { title: "Integrity first", description: "Transparent, honest, and ethical in every engagement." },
+  { title: "Results-driven", description: "Measurable impact and tangible security improvements." },
+  { title: "Partnership", description: "We work as an extension of your team, not just a vendor." },
+  { title: "Innovation", description: "AI and modern approaches for security that scales." },
+];
 
-  return (
-    <section id="services" className="py-32 relative bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950">
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-cyan-500/5 blur-3xl rounded-full pointer-events-none" />
+const About = () => (
+  <section id="about" className="bg-secondary py-20 md:py-32">
+    <div className="shell">
+      <h2 className="max-w-[18ch] font-display text-[clamp(2rem,1.2rem+3vw,3.75rem)] font-bold leading-[1.08] tracking-[-0.03em]">
+        Security shouldn't be a barrier to business. It should be an enabler.
+      </h2>
 
-      <div className="container mx-auto px-4 relative">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="text-center mb-20"
-        >
-          <span className="font-mono text-cyan-400 text-xs uppercase tracking-[0.3em]">// Services</span>
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold mt-4 mb-6 tracking-tight text-white">
-            Cybersecurity Services
-          </h2>
-          <p className="text-lg text-slate-300 max-w-2xl mx-auto">
-            Comprehensive security solutions tailored for enterprises and fintechs. Proven expertise, measurable results.
+      <div className="mt-10 grid gap-12 md:mt-16 md:grid-cols-[1.2fr_1fr] md:gap-20">
+        <div className="max-w-[65ch] space-y-5 text-lg leading-relaxed">
+          <p>
+            Cypel is a boutique cybersecurity firm specializing in strategic security leadership, GRC, and
+            compliance. We work with enterprises and fintechs to build robust security programs that scale
+            with their growth.
           </p>
-        </motion.div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {services.map((service, index) => (
-            <motion.div
-              key={service.title}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: index * 0.08 }}
-              viewport={{ once: true }}
-              whileHover={{ y: -6 }}
-              className="group relative border border-slate-700/40 bg-slate-800/20 backdrop-blur-sm p-8 rounded-lg transition-all duration-500 hover:border-slate-600/60 hover:bg-slate-800/30"
-            >
-              <div className="relative w-12 h-12 rounded-lg bg-cyan-500/10 flex items-center justify-center mb-6 group-hover:bg-cyan-500/20 transition-all">
-                <service.icon className="w-6 h-6 text-cyan-400" />
-              </div>
-              <h3 className="text-lg font-display font-bold text-white mb-3">{service.title}</h3>
-              <p className="text-slate-300 leading-relaxed text-sm">{service.description}</p>
-            </motion.div>
-          ))}
+          <p>
+            Every organization is unique, and so is our approach. We listen, assess, and build tailored
+            solutions that fit your risk tolerance, budget, and business goals.
+          </p>
+          <p>
+            Whether you need a virtual CISO, help achieving SOC 2, or AI security guidance, we bring a proven
+            track record of zero-finding audits and measurable risk reduction.
+          </p>
         </div>
+
+        <dl className="self-start">
+          {facts.map((f) => (
+            <div key={f.label} className="flex items-baseline justify-between gap-4 border-b border-primary/20 py-4 first:pt-0">
+              <dt className="text-lg text-muted-foreground">{f.label}</dt>
+              <dd className="order-first font-display text-3xl font-bold tabular-nums text-primary">{f.value}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
-    </section>
-  );
-};
+
+      <ul className="mt-16 grid gap-x-8 gap-y-8 sm:grid-cols-2 md:mt-24 lg:grid-cols-4">
+        {values.map((v) => (
+          <li key={v.title}>
+            <h3 className="font-display text-lg font-bold">{v.title}</h3>
+            <p className="mt-1.5 leading-relaxed text-muted-foreground">{v.description}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+);
 
 export default About;
