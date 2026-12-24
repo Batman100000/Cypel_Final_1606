@@ -1,6 +1,5 @@
 import emblem from "@/assets/cypel-emblem.webp";
 import CircuitTraces from "./CircuitTraces";
-import { WHATSAPP_URL } from "@/lib/site";
 
 const Hero = () => (
   <section className="overflow-hidden">
@@ -14,7 +13,7 @@ const Hero = () => (
           Proven expertise, measurable results.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary flex-1 sm:flex-none">
+          <a href="#contact" className="btn btn-primary flex-1 sm:flex-none">
             Say hello
           </a>
           <a href="#services" className="btn btn-quiet flex-1 sm:flex-none">See services</a>

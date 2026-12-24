@@ -20,6 +20,7 @@ const Privacy = () => (
 
       <h2>What we collect</h2>
       <ul>
+        <li><strong>When you use the contact form:</strong> your name, phone number, message, and the time you sent it.</li>
         <li><strong>When you contact us</strong> on WhatsApp, LinkedIn or by phone: the details you choose to send. Those services also process your data under their own policies.</li>
         <li><strong>When you browse:</strong> our hosting provider, Vercel, processes technical data such as your IP address and browser type to deliver and secure the site.</li>
         <li><strong>On your device:</strong> your light or dark theme choice, stored in your browser. It is not sent to us.</li>
@@ -31,6 +32,13 @@ const Privacy = () => (
         We use the details you send only to answer your inquiry and provide the services you ask for. You have no legal
         duty to give them, but without contact details we cannot reply. We keep them only as long as needed for
         your inquiry and any work that follows, or as the law requires.
+      </p>
+
+      <h2>Where it is stored</h2>
+      <p>
+        Contact form details are stored in a private file store run by Vercel in Frankfurt, Germany, and sent to our
+        inbox through the email service Resend. These providers, and our email provider, may process data outside
+        Israel, including in the United States. We share your details with no one else unless the law requires it.
       </p>
 
       <h2>Your rights</h2>
@@ -48,6 +56,7 @@ const Privacy = () => (
         </p>
         <h3>איזה מידע נאסף</h3>
         <ul>
+          <li><strong>בטופס יצירת הקשר:</strong> שם, מספר טלפון, תוכן ההודעה ומועד השליחה.</li>
           <li><strong>בפנייה אלינו</strong> ב‑<bdi>WhatsApp</bdi>, ב‑<bdi>LinkedIn</bdi> או בטלפון: הפרטים שבחרת לשלוח. שירותים אלה מעבדים מידע גם לפי המדיניות שלהם.</li>
           <li><strong>בגלישה באתר:</strong> ספקית האחסון שלנו, <bdi>Vercel</bdi>, מעבדת מידע טכני כמו כתובת <bdi>IP</bdi> וסוג דפדפן, לצורך הצגת האתר ואבטחתו.</li>
           <li><strong>במכשיר שלך:</strong> הבחירה במצב בהיר או כהה נשמרת בדפדפן ואינה נשלחת אלינו.</li>
@@ -57,6 +66,12 @@ const Privacy = () => (
         <p>
           הפרטים משמשים רק למענה לפנייתך ולמתן השירותים שביקשת. אין חובה חוקית למסור אותם, אך בלי פרטי קשר לא נוכל לחזור אליך.
           הם נשמרים רק כל עוד הם נחוצים לטיפול בפנייה ולעבודה שבעקבותיה, או כנדרש בחוק.
+        </p>
+        <h3>היכן המידע נשמר</h3>
+        <p>
+          פרטי הטופס נשמרים באחסון פרטי של <bdi>Vercel</bdi> בפרנקפורט, גרמניה, ונשלחים לתיבת המייל שלנו באמצעות שירות
+          הדיוור <bdi>Resend</bdi>. ספקים אלה וספק המייל שלנו עשויים לעבד מידע מחוץ לישראל, לרבות בארצות הברית.
+          איננו מעבירים את הפרטים לאף גורם אחר, אלא אם החוק מחייב זאת.
         </p>
         <h3>הזכויות שלך</h3>
         <p>

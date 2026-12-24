@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import mark from "@/assets/cypel-mark.webp";
 import ThemeToggle from "./ThemeToggle";
-import { NAV_LINKS, WHATSAPP_URL } from "@/lib/site";
+import { NAV_LINKS } from "@/lib/site";
 
 const Header = () => {
   const [open, setOpen] = useState(false);
@@ -42,7 +42,7 @@ const Header = () => {
 
         <div className="flex items-center gap-1 md:gap-2">
           <ThemeToggle />
-          <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary !min-h-11 !px-4 !text-base sm:!px-5">
+          <a href="#contact" onClick={() => setOpen(false)} className="btn btn-primary !min-h-11 !px-4 !text-base sm:!px-5">
             Book a call
           </a>
           <button
