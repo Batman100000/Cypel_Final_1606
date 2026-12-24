@@ -54,19 +54,20 @@ const LeadForm = () => {
 
     setStatus("sending");
     try {
-      const body = new FormData();
-      body.set("access_key", WEB3FORMS_KEY ?? "");
-      body.set("subject", `New lead: ${value("name")}`);
-      body.set("from_name", "Cypel website");
-      body.set("name", value("name"));
-      body.set("email", value("email"));
-      body.set("topic", value("topic"));
-      body.set("message", value("message") || "(no details)");
-      if (token) body.set("h-captcha-response", token);
+      // JSON, not FormData: for FormData Web3Forms answers with an HTML page.
       const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
-        headers: { Accept: "application/json" },
-        body,
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_KEY,
+          subject: `New lead: ${value("name")}`,
+          from_name: "Cypel website",
+          name: value("name"),
+          email: value("email"),
+          topic: value("topic"),
+          message: value("message") || "(no details)",
+          ...(token && { "h-captcha-response": token }),
+        }),
         signal: AbortSignal.timeout(15000),
       });
       const result = await res.json();
@@ -140,7 +141,7 @@ const LeadForm = () => {
       )}
 
       <p className="mt-4 text-base leading-relaxed text-muted-foreground">
-        Sharing your details is voluntary. We use them only to reply to you, and this site doesn't store them.
+        Sharing your details is voluntary. We use them only to reply to you, and you can opt out at any time.
         See the <Link to="/privacy" className={inlineLink}>Privacy Note</Link>.
       </p>
     </form>
