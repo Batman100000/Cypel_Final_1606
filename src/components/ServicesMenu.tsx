@@ -1,22 +1,33 @@
-import { PointerEvent, useEffect, useRef, useState } from "react";
+import { MouseEvent, PointerEvent, useEffect, useRef, useState } from "react";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { SERVICE_GROUPS, serviceId } from "@/lib/services";
 
-/** Desktop "Services" item: opens a panel with every service, grouped by type. */
+/** Desktop "Services" item: opens on hover or click, with every service grouped by type. */
 const ServicesMenu = () => {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
-  const leaveTimer = useRef<number>();
+  const hovering = useRef(false);
+  const timer = useRef<number>();
   const close = () => setOpen(false);
 
-  // The short delay lets the mouse cross the gap between the button and the panel.
-  const onLeave = (e: PointerEvent) => {
-    if (e.pointerType === "mouse") leaveTimer.current = window.setTimeout(close, 300);
+  // The delays stop a passing mouse from opening the menu, and let the mouse
+  // cross the gap between the button and the panel without closing it.
+  const onHover = (e: PointerEvent, inside: boolean) => {
+    if (e.pointerType !== "mouse") return;
+    hovering.current = inside;
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setOpen(inside), inside ? 100 : 300);
   };
-  const onEnter = () => window.clearTimeout(leaveTimer.current);
 
-  useEffect(() => () => window.clearTimeout(leaveTimer.current), []);
+  // A mouse click never closes the menu that hovering has just opened.
+  const onClick = (e: MouseEvent) => {
+    window.clearTimeout(timer.current);
+    const byMouse = hovering.current && e.detail > 0;
+    setOpen((v) => byMouse || !v);
+  };
+
+  useEffect(() => () => window.clearTimeout(timer.current), []);
 
   useEffect(() => {
     if (!open) return;
@@ -37,12 +48,12 @@ const ServicesMenu = () => {
   }, [open]);
 
   return (
-    <div ref={rootRef} onPointerEnter={onEnter} onPointerLeave={onLeave}>
+    <div ref={rootRef} onPointerEnter={(e) => onHover(e, true)} onPointerLeave={(e) => onHover(e, false)}>
       <button
         ref={buttonRef}
         type="button"
         className="nav-link gap-1"
-        onClick={() => setOpen((v) => !v)}
+        onClick={onClick}
         aria-expanded={open}
         aria-controls="services-menu"
       >

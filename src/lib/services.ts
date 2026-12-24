@@ -30,6 +30,8 @@ export const SERVICE_GROUPS = [
     services: [
       { title: "GRC & Compliance", description: "Navigate complex regulatory frameworks including SOC 2, ISO 27001, PCI DSS, NIST, SOX ITGC, and NYDFS with zero-finding audits." },
       { title: "Security Certifications", description: "Readiness and audit support for SOC 2 Type 2, ISO 27001, PCI DSS, and HIPAA compliance." },
+      { title: "SOC 2 Readiness", description: "Prepare for your SOC 2 Type 1 or Type 2 report: scope, gap assessment, controls, evidence, and support through the audit." },
+      { title: "ISO 27001 Readiness", description: "Build your information security management system (ISMS) and get ready for certification: risk assessment, policies, internal audit, and support through the external audit." },
       { title: "DPO Services", description: "Outsourced Data Protection Officer for GDPR, CCPA, and Israeli Privacy Law compliance: privacy programs, DPIAs, and data subject rights." },
       { title: "DDQ & Security Questionnaires", description: "Expert handling of due diligence questionnaires, RFPs, and vendor security assessments, with accurate, timely responses that accelerate sales cycles." },
       { title: "Security Go-To-Market", description: "Client trust and assurance programs that help you win enterprise accounts: security documentation, trust materials, and support through due diligence." },
