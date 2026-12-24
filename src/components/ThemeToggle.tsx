@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Moon, Sun } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-/** The initial theme is set by the inline script in index.html, before first paint. */
+/** The initial theme is set by public/theme.js, before first paint. */
 const ThemeToggle = ({ className }: { className?: string }) => {
   const [dark, setDark] = useState(() => document.documentElement.classList.contains("dark"));
 
