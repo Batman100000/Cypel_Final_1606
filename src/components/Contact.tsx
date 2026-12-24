@@ -1,6 +1,6 @@
-import { Linkedin } from "lucide-react";
+import { Linkedin, MessageCircle } from "lucide-react";
 import LeadForm from "./LeadForm";
-import { LINKEDIN_URL } from "@/lib/site";
+import { LINKEDIN_URL, WHATSAPP_URL } from "@/lib/site";
 
 const Contact = () => (
   <section id="contact" className="py-20 md:py-32">
@@ -10,9 +10,13 @@ const Contact = () => (
           Let's secure your business
         </h2>
         <p className="mt-6 max-w-[36rem] text-lg leading-relaxed text-muted-foreground md:text-xl">
-          Ready to strengthen your security posture? Tell us what you need and continue the conversation on WhatsApp.
+          Ready to strengthen your security posture? Tell us what you need in the form, or reach us directly.
         </p>
-        <div className="mt-9 flex flex-col sm:items-start">
+        <div className="mt-9 flex flex-col gap-3 sm:flex-row md:flex-col md:items-start lg:flex-row">
+          <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="btn btn-quiet">
+            <MessageCircle aria-hidden="true" className="h-5 w-5" />
+            Chat on WhatsApp
+          </a>
           <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="btn btn-quiet">
             <Linkedin aria-hidden="true" className="h-5 w-5" />
             Connect on LinkedIn
