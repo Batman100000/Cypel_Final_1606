@@ -7,7 +7,7 @@ const Accessibility = () => (
     <Helmet>
       <title>הצהרת נגישות — Cypel</title>
       <meta name="description" content="הצהרת נגישות של אתר Cypel — פרטי הנגשה, תקנים ודרכי יצירת קשר." />
-      <link rel="canonical" href="https://cypel.io/accessibility" />
+      <link rel="canonical" href="https://cypel-security.vercel.app/accessibility" />
     </Helmet>
     <LegalPage title="הצהרת נגישות" hebrew>
       <p>

@@ -4,10 +4,12 @@ import LeadForm from "./LeadForm";
 import { LINKEDIN_URL, WHATSAPP_URL } from "@/lib/site";
 
 /**
- * One form, delivered by /api/lead, with no sign of where it goes. Until the
- * server has its email settings, WhatsApp and LinkedIn stand in so no lead is lost.
+ * WhatsApp, LinkedIn, or the form, which /api/lead emails without exposing the
+ * inbox address. Until the server has its email settings the form opens WhatsApp.
+ * page: the section is the whole /contact page, so its heading is the h1.
  */
-const Contact = () => {
+const Contact = ({ page = false }: { page?: boolean }) => {
+  const Heading = page ? "h1" : "h2";
   const [direct, setDirect] = useState<boolean | null>(null);
 
   useEffect(() => {
@@ -22,16 +24,15 @@ const Contact = () => {
   }, []);
 
   return (
-    <section id="contact" className="py-20 md:py-32">
+    <section id="contact" className={page ? "py-8 md:py-20" : "py-20 md:py-32"}>
       <div className="shell grid gap-12 md:grid-cols-2 md:gap-16">
         <div className="min-w-0">
-          <h2 className="max-w-[12ch] font-display text-[clamp(2.5rem,1.4rem+3.8vw,4.5rem)] font-bold leading-[1.03] tracking-[-0.035em]">
+          <Heading className="max-w-[12ch] font-display text-[clamp(2.5rem,1.4rem+3.8vw,4.5rem)] font-bold leading-[1.03] tracking-[-0.035em]">
             Let's secure your business
-          </h2>
+          </Heading>
           <p className="mt-6 max-w-[36rem] text-lg leading-relaxed text-muted-foreground md:text-xl">
-            Ready to strengthen your security posture? Tell us what you need and we'll get back to you.
+            Ready to strengthen your security posture? Message us on WhatsApp or LinkedIn, or send the form and we'll get back to you.
           </p>
-          {direct === false && (
             <div className="mt-9 flex flex-col gap-3 sm:flex-row md:flex-col md:items-start lg:flex-row">
               <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="btn btn-quiet">
                 <MessageCircle aria-hidden="true" className="h-5 w-5" />
@@ -42,7 +43,6 @@ const Contact = () => {
                 Connect on LinkedIn
               </a>
             </div>
-          )}
         </div>
         {/* Hold the space until the mode is known, so the form never changes under the visitor. */}
         <div className={direct === null ? "invisible min-w-0" : "min-w-0"}>

@@ -11,7 +11,7 @@ const Index = () => (
   <>
     <Helmet>
       <title>Cypel — Elite Cybersecurity Services</title>
-      <link rel="canonical" href="https://cypel.io/" />
+      <link rel="canonical" href="https://cypel-security.vercel.app/" />
     </Helmet>
     <a href="#main" className="skip-link">Skip to content</a>
     <Header />

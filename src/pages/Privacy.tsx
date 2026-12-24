@@ -7,7 +7,7 @@ const Privacy = () => (
     <Helmet>
       <title>Privacy Note — Cypel</title>
       <meta name="description" content="Privacy policy and data practices for Cypel." />
-      <link rel="canonical" href="https://cypel.io/privacy" />
+      <link rel="canonical" href="https://cypel-security.vercel.app/privacy" />
     </Helmet>
     <LegalPage title="Privacy Note">
       <p>
