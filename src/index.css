@@ -195,19 +195,6 @@
     @apply rounded-xl;
   }
 
-  .channel {
-    @apply flex min-h-[3.25rem] cursor-pointer items-center justify-center gap-2 rounded-xl border-2 border-field bg-card px-3 text-lg font-bold transition-colors;
-  }
-
-  .channel:has(:checked) {
-    @apply border-primary bg-primary text-primary-foreground;
-  }
-
-  .channel:has(:focus-visible) {
-    outline: 3px solid hsl(var(--ring));
-    outline-offset: 3px;
-  }
-
   .field-error {
     @apply mt-2 font-semibold text-destructive;
   }
