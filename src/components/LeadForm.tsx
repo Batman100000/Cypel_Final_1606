@@ -11,6 +11,8 @@ const TOPICS = ["vCISO & risk", "Compliance & certifications", "Privacy & DPO", 
 type Status = "idle" | "sending" | "sent" | "failed" | "captcha";
 type Errors = { name?: string; email?: string };
 
+const OPT_OUT = 'You can opt out at any time: reply "opt out" to any email from us and we will stop contacting you and delete your details.';
+
 const inlineLink = "font-semibold text-primary underline underline-offset-4";
 
 const LeadForm = () => {
@@ -66,6 +68,7 @@ const LeadForm = () => {
           email: value("email"),
           topic: value("topic"),
           message: value("message") || "(no details)",
+          disclaimer: OPT_OUT,
           ...(token && { "h-captcha-response": token }),
         }),
         signal: AbortSignal.timeout(15000),
@@ -141,9 +144,10 @@ const LeadForm = () => {
       )}
 
       <p className="mt-4 text-base leading-relaxed text-muted-foreground">
-        Sharing your details is voluntary. We use them only to reply to you, and you can opt out at any time.
+        Sharing your details is voluntary. We use them only to reply to you.
         See the <Link to="/privacy" className={inlineLink}>Privacy Note</Link>.
       </p>
+      <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{OPT_OUT}</p>
     </form>
   );
 };
