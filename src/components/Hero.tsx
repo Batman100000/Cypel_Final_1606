@@ -12,7 +12,7 @@ const Hero = () => (
           <span className="block">Win the deal.</span>
         </h1>
         <p className="mt-4 max-w-[34rem] text-lg leading-normal md:mt-6 md:leading-relaxed text-muted-foreground md:text-xl">
-          Virtual CISO, privacy and AI security, plus SOC 2, ISO 27001 and PCI DSS readiness
+          vCISO, privacy and AI security, plus SOC 2, ISO 27001 and PCI DSS readiness
           for enterprises and fintechs.
         </p>
         <div className="mt-5 flex flex-wrap md:mt-8 gap-3">

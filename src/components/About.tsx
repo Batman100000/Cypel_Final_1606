@@ -30,7 +30,7 @@ const About = () => (
             solutions that fit your risk tolerance, budget, and business goals.
           </p>
           <p>
-            Whether you need a virtual CISO, help achieving SOC 2, or AI security guidance, we bring a proven
+            Whether you need a vCISO, help achieving SOC 2, or AI security guidance, we bring a proven
             track record of zero-finding audits and measurable risk reduction.
           </p>
         </div>
