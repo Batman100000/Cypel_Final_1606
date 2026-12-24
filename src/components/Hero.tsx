@@ -1,20 +1,21 @@
 import emblem from "@/assets/cypel-emblem.webp";
 import CircuitTraces from "./CircuitTraces";
-import { WHATSAPP_URL } from "@/lib/site";
 
 const Hero = () => (
   <section className="overflow-hidden">
     <div className="shell grid items-center md:min-h-[min(calc(100svh-5rem),50rem)] md:grid-cols-[1.1fr_1fr] md:gap-8">
       <div className="relative z-10 pt-12 md:py-16">
         <h1 className="font-display text-[clamp(2.5rem,1.2rem+4.6vw,4.75rem)] font-bold leading-[1.04] tracking-[-0.035em]">
-          Security that moves your business forward
+          <span className="block">Protect your business.</span>{" "}
+          <span className="block">Pass the audit.</span>{" "}
+          <span className="block">Win the deal.</span>
         </h1>
         <p className="mt-6 max-w-[34rem] text-lg leading-relaxed text-muted-foreground md:text-xl">
           Virtual CISO, compliance, privacy and AI security for enterprises and fintechs.
           Proven expertise, measurable results.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary flex-1 sm:flex-none">
+          <a href="#contact" className="btn btn-primary flex-1 sm:flex-none">
             Say hello
           </a>
           <a href="#services" className="btn btn-quiet flex-1 sm:flex-none">See services</a>

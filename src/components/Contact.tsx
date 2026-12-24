@@ -1,26 +1,25 @@
-import { Linkedin, MessageCircle } from "lucide-react";
-import { LINKEDIN_URL, WHATSAPP_URL } from "@/lib/site";
+import { Linkedin } from "lucide-react";
+import LeadForm from "./LeadForm";
+import { LINKEDIN_URL } from "@/lib/site";
 
 const Contact = () => (
   <section id="contact" className="py-20 md:py-32">
-    <div className="shell">
-      <h2 className="max-w-[12ch] font-display text-[clamp(2.5rem,1.2rem+5vw,5.25rem)] font-bold leading-[1.03] tracking-[-0.035em]">
-        Let's secure your business
-      </h2>
-      <p className="mt-6 max-w-[36rem] text-lg leading-relaxed text-muted-foreground md:text-xl">
-        Ready to strengthen your security posture? Schedule a consultation to discuss how we can help protect
-        and enable your organization.
-      </p>
-      <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-        <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
-          <MessageCircle aria-hidden="true" className="h-5 w-5" />
-          Chat on WhatsApp
-        </a>
-        <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="btn btn-quiet">
-          <Linkedin aria-hidden="true" className="h-5 w-5" />
-          Connect on LinkedIn
-        </a>
+    <div className="shell grid gap-12 md:grid-cols-2 md:gap-16">
+      <div className="min-w-0">
+        <h2 className="max-w-[12ch] font-display text-[clamp(2.5rem,1.4rem+3.8vw,4.5rem)] font-bold leading-[1.03] tracking-[-0.035em]">
+          Let's secure your business
+        </h2>
+        <p className="mt-6 max-w-[36rem] text-lg leading-relaxed text-muted-foreground md:text-xl">
+          Ready to strengthen your security posture? Tell us what you need and continue the conversation on WhatsApp.
+        </p>
+        <div className="mt-9 flex flex-col sm:items-start">
+          <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="btn btn-quiet">
+            <Linkedin aria-hidden="true" className="h-5 w-5" />
+            Connect on LinkedIn
+          </a>
+        </div>
       </div>
+      <LeadForm />
     </div>
   </section>
 );

@@ -30,7 +30,7 @@ const experience = [
 const Results = () => (
   <section id="results" className="on-dark bg-deep py-20 text-deep-foreground md:py-32">
     <div className="shell">
-      <h2 className="section-title">Proven results</h2>
+      <h2 className="section-title">Results you can take to the board</h2>
 
       <ul className="mt-10 md:mt-16">
         {outcomes.map((o) => (

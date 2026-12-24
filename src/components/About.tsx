@@ -15,7 +15,7 @@ const About = () => (
   <section id="about" className="bg-secondary py-20 md:py-32">
     <div className="shell">
       <h2 className="max-w-[18ch] font-display text-[clamp(2rem,1.2rem+3vw,3.75rem)] font-bold leading-[1.08] tracking-[-0.03em]">
-        Security shouldn't be a barrier to business. It should be an enabler.
+        Security should speed your business up, not slow it down
       </h2>
 
       <div className="mt-10 grid gap-12 md:mt-16 md:grid-cols-[1.2fr_1fr] md:gap-20">

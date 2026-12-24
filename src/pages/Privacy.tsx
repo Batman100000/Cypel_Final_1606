@@ -20,6 +20,7 @@ const Privacy = () => (
 
       <h2>What we collect</h2>
       <ul>
+        <li><strong>When you use the contact form:</strong> the form opens WhatsApp with your name, topic and message filled in. We receive them only if you press send there. This website does not store them.</li>
         <li><strong>When you contact us</strong> on WhatsApp, LinkedIn or by phone: the details you choose to send. Those services also process your data under their own policies.</li>
         <li><strong>When you browse:</strong> our hosting provider, Vercel, processes technical data such as your IP address and browser type to deliver and secure the site.</li>
         <li><strong>On your device:</strong> your light or dark theme choice, stored in your browser. It is not sent to us.</li>
@@ -48,6 +49,7 @@ const Privacy = () => (
         </p>
         <h3>איזה מידע נאסף</h3>
         <ul>
+          <li><strong>בטופס יצירת הקשר:</strong> הטופס פותח <bdi>WhatsApp</bdi> עם השם, הנושא וההודעה שמילאת. הם מגיעים אלינו רק אם לוחצים שם על שליחה, והאתר אינו שומר אותם.</li>
           <li><strong>בפנייה אלינו</strong> ב‑<bdi>WhatsApp</bdi>, ב‑<bdi>LinkedIn</bdi> או בטלפון: הפרטים שבחרת לשלוח. שירותים אלה מעבדים מידע גם לפי המדיניות שלהם.</li>
           <li><strong>בגלישה באתר:</strong> ספקית האחסון שלנו, <bdi>Vercel</bdi>, מעבדת מידע טכני כמו כתובת <bdi>IP</bdi> וסוג דפדפן, לצורך הצגת האתר ואבטחתו.</li>
           <li><strong>במכשיר שלך:</strong> הבחירה במצב בהיר או כהה נשמרת בדפדפן ואינה נשלחת אלינו.</li>
