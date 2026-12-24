@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -16,7 +16,7 @@
   <meta name="twitter:description" content="Cypel — elite cybersecurity services, virtual CISO, and AI-driven security engineering by a seasoned expert.">
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="apple-touch-icon" href="/favicon.png">
-  <meta name="theme-color" content="#fcfbfe">
+  <meta name="theme-color" content="#13071d">
   <link rel="preload" href="/fonts/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/assistant-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <script>
@@ -27,7 +27,7 @@
     (function () {
       var saved = null;
       try { saved = localStorage.getItem("theme"); } catch (e) {}
-      window.__setTheme(saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches);
+      window.__setTheme(saved !== "light");
     })();
   </script>
 </head>
