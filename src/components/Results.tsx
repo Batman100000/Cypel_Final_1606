@@ -28,58 +28,55 @@ const experience = [
 ];
 
 const Results = () => (
-  <section id="results" className="on-dark bg-deep py-20 text-deep-foreground md:py-32">
+  <section id="results" className="on-dark bg-deep py-14 text-deep-foreground md:py-20">
     <div className="shell">
       <h2 className="section-title">Results you can take to the board</h2>
 
-      <ul className="mt-10 md:mt-16">
+      <ul className="mt-8 grid grid-cols-2 gap-x-5 gap-y-7 md:mt-10 md:gap-x-8 lg:grid-cols-4">
         {outcomes.map((o) => (
-          <li
-            key={o.metric}
-            className="grid items-baseline gap-x-10 border-t border-white/15 py-6 md:grid-cols-[minmax(17rem,1fr)_1fr_1fr] md:py-7"
-          >
-            <span className="font-display text-[clamp(3.25rem,2rem+5vw,5.5rem)] font-bold leading-none tracking-[-0.04em]">
+          <li key={o.metric} className="border-t border-white/15 pt-4">
+            <span className="block font-display text-[clamp(1.875rem,1.4rem+2vw,3rem)] font-bold leading-none tracking-[-0.04em]">
               {o.metric}
             </span>
-            <span className="mt-3 text-xl font-bold md:mt-0 md:text-2xl">{o.label}</span>
-            <span className="mt-1 text-lg text-deep-muted md:mt-0">{o.description}</span>
+            <span className="mt-2 block text-lg font-bold leading-snug">{o.label}</span>
+            <span className="mt-1 block text-base leading-snug text-deep-muted">{o.description}</span>
           </li>
         ))}
       </ul>
 
-      <div className="mt-14 border-t border-white/15 pt-14 md:mt-16 md:pt-16">
-        <h3 className="font-display text-2xl font-bold tracking-tight md:text-3xl">Hands-on experience</h3>
-        <ul className="mt-8 grid gap-x-12 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-10 border-t border-white/15 pt-10 md:mt-12 md:pt-12">
+        <h3 className="font-display text-xl font-bold tracking-tight md:text-2xl">Hands-on experience</h3>
+        <ul className="mt-6 grid gap-x-10 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
           {experience.map((e) => (
             <li key={e.title}>
-              <h4 className="text-xl font-bold">{e.title}</h4>
-              <p className="mt-2 leading-relaxed text-deep-muted">{e.description}</p>
+              <h4 className="text-lg font-bold">{e.title}</h4>
+              <p className="mt-1 text-base leading-normal text-deep-muted">{e.description}</p>
             </li>
           ))}
         </ul>
       </div>
 
-      <div className="mt-14 grid gap-14 border-t border-white/15 pt-14 md:mt-16 md:grid-cols-[1.4fr_1fr] md:gap-16 md:pt-16">
+      <div className="mt-10 grid gap-10 border-t border-white/15 pt-10 md:mt-12 md:grid-cols-[1.4fr_1fr] md:gap-12 md:pt-12">
         <div>
-          <h3 className="font-display text-2xl font-bold tracking-tight md:text-3xl">Certifications & compliance</h3>
+          <h3 className="font-display text-xl font-bold tracking-tight md:text-2xl">Certifications & compliance</h3>
           {frameworks.map((f) => (
-            <div key={f.title} className="mt-7">
-              <h4 className="text-lg font-semibold text-deep-muted">{f.title}</h4>
-              <ul className="mt-3 flex flex-wrap gap-2.5">
+            <div key={f.title} className="mt-5">
+              <h4 className="text-base font-semibold text-deep-muted">{f.title}</h4>
+              <ul className="mt-2.5 flex flex-wrap gap-2">
                 {f.items.map((i) => (
-                  <li key={i} className="rounded-full border border-white/30 px-4 py-2 font-semibold">{i}</li>
+                  <li key={i} className="rounded-full border border-white/30 px-3 py-1 text-base font-semibold">{i}</li>
                 ))}
               </ul>
             </div>
           ))}
         </div>
         <div>
-          <h3 className="font-display text-2xl font-bold tracking-tight md:text-3xl">Industry experience</h3>
-          <ul className="mt-7 space-y-4">
+          <h3 className="font-display text-xl font-bold tracking-tight md:text-2xl">Industry experience</h3>
+          <ul className="mt-5 grid gap-3 sm:grid-cols-2 md:grid-cols-1">
             {sectors.map((s) => (
               <li key={s.name}>
-                <div className="text-lg font-semibold">{s.name}</div>
-                <div className="text-deep-muted">{s.detail}</div>
+                <div className="text-base font-semibold">{s.name}</div>
+                <div className="text-base text-deep-muted">{s.detail}</div>
               </li>
             ))}
           </ul>

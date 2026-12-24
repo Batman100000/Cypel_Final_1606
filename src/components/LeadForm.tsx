@@ -83,8 +83,8 @@ const LeadForm = () => {
   };
 
   return (
-    <form ref={formRef} onSubmit={onSubmit} noValidate aria-label="Contact form" className="min-w-0 rounded-3xl bg-secondary p-5 sm:p-10">
-      <div className="space-y-5">
+    <form ref={formRef} onSubmit={onSubmit} noValidate aria-label="Contact form" className="min-w-0 rounded-3xl bg-secondary p-5 sm:p-7">
+      <div className="grid gap-3.5 lg:grid-cols-2">
         <div>
           <label htmlFor="lead-name" className="field-label">Name</label>
           <input id="lead-name" name="name" dir="auto" autoComplete="name" required maxLength={100} className="field"
@@ -97,27 +97,27 @@ const LeadForm = () => {
             aria-invalid={!!errors.email} aria-describedby={errors.email ? "lead-email-error" : undefined} />
           {errors.email && <p id="lead-email-error" className="field-error">{errors.email}</p>}
         </div>
-        <div>
+        <div className="lg:col-span-2">
           <label htmlFor="lead-topic" className="field-label">Which service are you interested in?</label>
           <select id="lead-topic" name="topic" className="field">
             {TOPICS.map((t) => <option key={t}>{t}</option>)}
           </select>
         </div>
-        <div>
+        <div className="lg:col-span-2">
           <label htmlFor="lead-message" className="field-label">Details <span className="font-normal text-muted-foreground">(optional)</span></label>
-          <textarea id="lead-message" name="message" dir="auto" rows={3} maxLength={1000} className="field resize-y" />
+          <textarea id="lead-message" name="message" dir="auto" rows={2} maxLength={1000} className="field resize-y" />
         </div>
         <div className="absolute -left-[9999px]" aria-hidden="true">
           <label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
         </div>
       </div>
 
-      <button type="submit" aria-disabled={status === "sending"} className="btn btn-primary mt-6 w-full !px-4 aria-disabled:opacity-70">
+      <button type="submit" aria-disabled={status === "sending"} className="btn btn-primary mt-4 !min-h-12 w-full !px-4 aria-disabled:opacity-70">
         <Send aria-hidden="true" className="h-5 w-5" />
         {status === "sending" ? "Sending…" : "Send"}
       </button>
 
-      <div role="status" className="text-lg [&>p]:mt-4">
+      <div role="status" className="text-base [&>p]:mt-3">
         {status === "sent" && <p className="font-semibold">Thanks, your message was sent. We'll get back to you soon.</p>}
         {status === "captcha" && <p>You've sent several messages in a short time. Complete this check to send another.</p>}
         {status === "failed" && (
@@ -143,11 +143,11 @@ const LeadForm = () => {
         </div>
       )}
 
-      <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+      <p className="mt-3 text-sm leading-normal text-muted-foreground">
         Sharing your details is voluntary. We use them only to reply to you.
         See the <Link to="/privacy" className={inlineLink}>Privacy Note</Link>.
       </p>
-      <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{OPT_OUT}</p>
+      <p className="mt-1.5 text-sm leading-normal text-muted-foreground">{OPT_OUT}</p>
     </form>
   );
 };

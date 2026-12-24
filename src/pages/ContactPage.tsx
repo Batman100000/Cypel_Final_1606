@@ -14,10 +14,10 @@ const ContactPage = () => (
       <link rel="canonical" href="https://cypel-security.vercel.app/contact" />
     </Helmet>
     <header className="border-b border-border">
-      <div className="shell flex h-16 items-center justify-between md:h-20">
+      <div className="shell flex h-16 items-center justify-between md:h-[4.5rem]">
         <Link to="/" aria-label="Cypel homepage" className="flex min-h-11 items-center gap-2.5">
-          <img src={mark} alt="" width={125} height={144} className="emblem h-10 w-auto md:h-11" />
-          <span className="font-display text-xl font-bold tracking-tight md:text-2xl">Cypel</span>
+          <img src={mark} alt="" width={125} height={144} className="emblem h-9 w-auto md:h-10" />
+          <span className="font-display text-xl font-bold tracking-tight ">Cypel</span>
         </Link>
         <ThemeToggle />
       </div>
