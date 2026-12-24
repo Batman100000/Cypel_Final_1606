@@ -1,20 +1,23 @@
-import { FormEvent, useState } from "react";
-import { MessageCircle, Send } from "lucide-react";
+import { FormEvent, lazy, Suspense, useRef, useState } from "react";
+import { Send } from "lucide-react";
 import { Link } from "react-router-dom";
-import { WHATSAPP_URL } from "@/lib/site";
+import { allowSend } from "@/lib/rate-limit";
+import { LINKEDIN_URL, WEB3FORMS_KEY, WHATSAPP_URL } from "@/lib/site";
+
+const Captcha = lazy(() => import("./Captcha"));
 
 const TOPICS = ["vCISO & risk", "Compliance & certifications", "Privacy & DPO", "Security awareness", "AI or cloud security", "Something else"];
 
-type Status = "idle" | "opened" | "sending" | "sent" | "failed";
+type Status = "idle" | "sending" | "sent" | "failed" | "captcha";
 type Errors = { name?: string; email?: string };
 
 const inlineLink = "font-semibold text-primary underline underline-offset-4";
 
-/** direct: posts to /api/lead. Otherwise opens WhatsApp with a ready message. */
-const LeadForm = ({ direct }: { direct: boolean }) => {
+const LeadForm = () => {
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<Errors>({});
-  const [chatUrl, setChatUrl] = useState(WHATSAPP_URL);
+  const formRef = useRef<HTMLFormElement>(null);
+  const captchaToken = useRef("");
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -25,7 +28,7 @@ const LeadForm = ({ direct }: { direct: boolean }) => {
 
     const next: Errors = {};
     if (value("name").length < 2) next.name = "Enter your name.";
-    if (direct && !/^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]+$/.test(value("email"))) {
+    if (!/^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]+$/.test(value("email"))) {
       next.email = "Enter an email address, like name@company.com.";
     }
     setErrors(next);
@@ -35,26 +38,39 @@ const LeadForm = ({ direct }: { direct: boolean }) => {
       return;
     }
 
-    if (!direct) {
-      const lines = ["Hi Cypel, I came from your website.", `Name: ${value("name")}`, `Topic: ${value("topic")}`];
-      if (value("message")) lines.push("", value("message"));
-      const url = `${WHATSAPP_URL}?text=${encodeURIComponent(lines.join("\n"))}`;
-      setChatUrl(url);
-      setStatus("opened");
-      window.open(url, "_blank", "noopener,noreferrer");
+    // Hidden field that people never see; bots fill it in.
+    if (value("website")) {
+      setStatus("sent");
+      return;
+    }
+
+    // Each solved captcha is good for one message.
+    const token = captchaToken.current;
+    captchaToken.current = "";
+    if (!allowSend() && !token) {
+      setStatus("captcha");
       return;
     }
 
     setStatus("sending");
     try {
-      const res = await fetch("/api/lead", {
+      const body = new FormData();
+      body.set("access_key", WEB3FORMS_KEY ?? "");
+      body.set("subject", `New lead: ${value("name")}`);
+      body.set("from_name", "Cypel website");
+      body.set("name", value("name"));
+      body.set("email", value("email"));
+      body.set("topic", value("topic"));
+      body.set("message", value("message") || "(no details)");
+      if (token) body.set("h-captcha-response", token);
+      const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(Object.fromEntries(data)),
+        headers: { Accept: "application/json" },
+        body,
         signal: AbortSignal.timeout(15000),
       });
       const result = await res.json();
-      if (!res.ok || !result.ok) throw new Error();
+      if (!res.ok || !result.success) throw new Error();
       form.reset();
       setStatus("sent");
     } catch {
@@ -63,7 +79,7 @@ const LeadForm = ({ direct }: { direct: boolean }) => {
   };
 
   return (
-    <form onSubmit={onSubmit} noValidate aria-label="Contact form" className="min-w-0 rounded-3xl bg-secondary p-5 sm:p-10">
+    <form ref={formRef} onSubmit={onSubmit} noValidate aria-label="Contact form" className="min-w-0 rounded-3xl bg-secondary p-5 sm:p-10">
       <div className="space-y-5">
         <div>
           <label htmlFor="lead-name" className="field-label">Name</label>
@@ -71,14 +87,12 @@ const LeadForm = ({ direct }: { direct: boolean }) => {
             aria-invalid={!!errors.name} aria-describedby={errors.name ? "lead-name-error" : undefined} />
           {errors.name && <p id="lead-name-error" className="field-error">{errors.name}</p>}
         </div>
-        {direct && (
-          <div>
-            <label htmlFor="lead-email" className="field-label">Your email</label>
-            <input id="lead-email" name="email" type="email" inputMode="email" autoComplete="email" required maxLength={200} className="field"
-              aria-invalid={!!errors.email} aria-describedby={errors.email ? "lead-email-error" : undefined} />
-            {errors.email && <p id="lead-email-error" className="field-error">{errors.email}</p>}
-          </div>
-        )}
+        <div>
+          <label htmlFor="lead-email" className="field-label">Your email</label>
+          <input id="lead-email" name="email" type="email" inputMode="email" autoComplete="email" required maxLength={200} className="field"
+            aria-invalid={!!errors.email} aria-describedby={errors.email ? "lead-email-error" : undefined} />
+          {errors.email && <p id="lead-email-error" className="field-error">{errors.email}</p>}
+        </div>
         <div>
           <label htmlFor="lead-topic" className="field-label">What do you need?</label>
           <select id="lead-topic" name="topic" className="field">
@@ -95,20 +109,35 @@ const LeadForm = ({ direct }: { direct: boolean }) => {
       </div>
 
       <button type="submit" aria-disabled={status === "sending"} className="btn btn-primary mt-6 w-full !px-4 aria-disabled:opacity-70">
-        {direct ? <Send aria-hidden="true" className="h-5 w-5" /> : <MessageCircle aria-hidden="true" className="h-5 w-5" />}
-        {!direct ? "Continue on WhatsApp" : status === "sending" ? "Sending…" : "Send"}
+        <Send aria-hidden="true" className="h-5 w-5" />
+        {status === "sending" ? "Sending…" : "Send"}
       </button>
 
       <div role="status" className="text-lg [&>p]:mt-4">
-        {status === "opened" && (
+        {status === "sent" && <p className="font-semibold">Thanks, your message was sent. We'll get back to you soon.</p>}
+        {status === "captcha" && <p>You've sent several messages in a short time. Complete this check to send another.</p>}
+        {status === "failed" && (
           <p>
-            Your message is ready in WhatsApp. Press send there to reach us. Didn't open?{" "}
-            <a href={chatUrl} target="_blank" rel="noopener noreferrer" className={inlineLink}>Open WhatsApp</a>
+            Your message wasn't sent. Please reach us on{" "}
+            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className={inlineLink}>WhatsApp</a> or{" "}
+            <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className={inlineLink}>LinkedIn</a>.
+            Your details are still here if you want to try again.
           </p>
         )}
-        {status === "sent" && <p className="font-semibold">Thanks, your message was sent. We'll get back to you soon.</p>}
-        {status === "failed" && <p>Your message wasn't sent. Your details are still here, so try again in a minute.</p>}
       </div>
+      {status === "captcha" && (
+        <div className="mt-4 min-h-[5rem]">
+          <Suspense fallback={null}>
+            <Captcha
+              onVerify={(token) => {
+                captchaToken.current = token;
+                formRef.current?.requestSubmit();
+              }}
+              onError={() => setStatus("failed")}
+            />
+          </Suspense>
+        </div>
+      )}
 
       <p className="mt-4 text-base leading-relaxed text-muted-foreground">
         Sharing your details is voluntary. We use them only to reply to you, and this site doesn't store them.

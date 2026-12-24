@@ -20,10 +20,10 @@ const Privacy = () => (
 
       <h2>What we collect</h2>
       <ul>
-        <li><strong>When you use the contact form:</strong> your name, email address, topic and message are delivered to our inbox. If the form opens WhatsApp instead, we receive your details only if you press send there. This website does not store them.</li>
+        <li><strong>When you use the contact form:</strong> your name, email address, topic and message are delivered to our inbox. This website does not store them.</li>
         <li><strong>When you contact us</strong> on WhatsApp, LinkedIn or by phone: the details you choose to send. Those services also process your data under their own policies.</li>
         <li><strong>When you browse:</strong> our hosting provider, Vercel, processes technical data such as your IP address and browser type to deliver and secure the site.</li>
-        <li><strong>On your device:</strong> your light or dark theme choice, stored in your browser. It is not sent to us.</li>
+        <li><strong>On your device:</strong> your light or dark theme choice, and the times of recent form messages to limit spam, stored in your browser. They are not sent to us.</li>
       </ul>
       <p>We do not use advertising or analytics cookies, and we do not sell personal data.</p>
 
@@ -36,8 +36,9 @@ const Privacy = () => (
 
       <h2>Who else handles it</h2>
       <p>
-        Messages sent by email from the form pass through our hosting provider, Vercel, and the email service
-        Resend, and arrive in our mailbox provider. These providers may process data outside Israel, including in the
+        Messages sent from the form go from your browser to the form service Web3Forms, which also receives technical
+        data such as your IP address, and arrive in our mailbox provider. If you send many messages in a short time,
+        the security service hCaptcha checks that you are not a bot and processes technical data about your device. These providers may process data outside Israel, including in the
         United States. We share your details with no one else unless the law requires it.
       </p>
 
@@ -56,10 +57,10 @@ const Privacy = () => (
         </p>
         <h3>איזה מידע נאסף</h3>
         <ul>
-          <li><strong>בטופס יצירת הקשר:</strong> השם, כתובת המייל, הנושא וההודעה נשלחים לתיבה שלנו. אם הטופס פותח <bdi>WhatsApp</bdi> במקום זאת, הפרטים מגיעים אלינו רק אם לוחצים שם על שליחה. האתר אינו שומר אותם.</li>
+          <li><strong>בטופס יצירת הקשר:</strong> השם, כתובת המייל, הנושא וההודעה נשלחים לתיבה שלנו. האתר אינו שומר אותם.</li>
           <li><strong>בפנייה אלינו</strong> ב‑<bdi>WhatsApp</bdi>, ב‑<bdi>LinkedIn</bdi> או בטלפון: הפרטים שבחרת לשלוח. שירותים אלה מעבדים מידע גם לפי המדיניות שלהם.</li>
           <li><strong>בגלישה באתר:</strong> ספקית האחסון שלנו, <bdi>Vercel</bdi>, מעבדת מידע טכני כמו כתובת <bdi>IP</bdi> וסוג דפדפן, לצורך הצגת האתר ואבטחתו.</li>
-          <li><strong>במכשיר שלך:</strong> הבחירה במצב בהיר או כהה נשמרת בדפדפן ואינה נשלחת אלינו.</li>
+          <li><strong>במכשיר שלך:</strong> הבחירה במצב בהיר או כהה, ומועדי השליחה האחרונים מהטופס לצורך מניעת ספאם, נשמרים בדפדפן ואינם נשלחים אלינו.</li>
         </ul>
         <p>איננו משתמשים בעוגיות פרסום או ניתוח ואיננו מוכרים מידע אישי.</p>
         <h3>איך משתמשים במידע</h3>
@@ -69,8 +70,8 @@ const Privacy = () => (
         </p>
         <h3>מי עוד מטפל במידע</h3>
         <p>
-          הודעות שנשלחות במייל מהטופס עוברות דרך ספקית האחסון <bdi>Vercel</bdi> ושירות הדיוור <bdi>Resend</bdi>, ומגיעות
-          לספק תיבת המייל שלנו. ספקים אלה עשויים לעבד מידע מחוץ לישראל, לרבות בארצות הברית. איננו מעבירים את
+          הודעות מהטופס נשלחות מהדפדפן לשירות הטפסים <bdi>Web3Forms</bdi>, שמקבל גם מידע טכני כמו כתובת <bdi>IP</bdi>, ומגיעות
+          לספק תיבת המייל שלנו. אם נשלחות הודעות רבות בזמן קצר, שירות האבטחה <bdi>hCaptcha</bdi> מוודא שלא מדובר ברובוט ומעבד מידע טכני על המכשיר. ספקים אלה עשויים לעבד מידע מחוץ לישראל, לרבות בארצות הברית. איננו מעבירים את
           הפרטים לאף גורם אחר, אלא אם החוק מחייב זאת.
         </p>
         <h3>הזכויות שלך</h3>
