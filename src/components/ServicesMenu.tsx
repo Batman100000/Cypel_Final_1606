@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { PointerEvent, useEffect, useRef, useState } from "react";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { SERVICE_GROUPS, serviceId } from "@/lib/services";
 
@@ -7,7 +7,16 @@ const ServicesMenu = () => {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
+  const leaveTimer = useRef<number>();
   const close = () => setOpen(false);
+
+  // The short delay lets the mouse cross the gap between the button and the panel.
+  const onLeave = (e: PointerEvent) => {
+    if (e.pointerType === "mouse") leaveTimer.current = window.setTimeout(close, 300);
+  };
+  const onEnter = () => window.clearTimeout(leaveTimer.current);
+
+  useEffect(() => () => window.clearTimeout(leaveTimer.current), []);
 
   useEffect(() => {
     if (!open) return;
@@ -28,7 +37,7 @@ const ServicesMenu = () => {
   }, [open]);
 
   return (
-    <div ref={rootRef}>
+    <div ref={rootRef} onPointerEnter={onEnter} onPointerLeave={onLeave}>
       <button
         ref={buttonRef}
         type="button"
