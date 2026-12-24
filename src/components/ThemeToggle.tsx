@@ -11,7 +11,7 @@ const ThemeToggle = ({ className, labels = ["Dark theme", "Light theme"] }: { cl
     setDark(next);
     window.__setTheme(next);
     try {
-      localStorage.setItem("theme", next ? "dark" : "light");
+      localStorage.setItem("cypel-theme", next ? "dark" : "light");
     } catch {
       // Storage can be blocked; the choice then lasts for this visit only.
     }
