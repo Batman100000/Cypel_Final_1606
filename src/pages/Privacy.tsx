@@ -1,6 +1,6 @@
 import { Helmet } from "react-helmet-async";
+import { Link } from "react-router-dom";
 import LegalPage from "@/components/LegalPage";
-import { WHATSAPP_URL } from "@/lib/site";
 
 const Privacy = () => (
   <>
@@ -45,12 +45,11 @@ const Privacy = () => (
 
       <h2>Your rights</h2>
       <p>
-        You may ask to see, correct or delete the information we hold about you. Contact Asaf Apelbaum
-        on <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">WhatsApp</a> or
-        at <a href="tel:+972528373362" className="whitespace-nowrap">+972 52-837-3362</a>.
+        You may ask to see, correct or delete the information we hold about you. Use
+        our <Link to="/contact">contact form</Link>.
       </p>
       <p>
-        <strong>Opt out at any time:</strong> reply "opt out" to any email from us, or tell us on WhatsApp. We will stop
+        <strong>Opt out at any time:</strong> reply "opt out" to any email from us, or use the contact form. We will stop
         contacting you and delete your details, including the copy at Web3Forms, unless the law requires us to keep them.
       </p>
       <p className="legal-date">Last updated: December 24, 2026</p>
@@ -81,12 +80,10 @@ const Privacy = () => (
         </p>
         <h3>הזכויות שלך</h3>
         <p>
-          אפשר לבקש לעיין במידע שנשמר עליך, לתקן אותו או למחוק אותו, בפנייה לאסף אפלבאום
-          ב‑<a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">WhatsApp</a> או
-          בטלפון <a href="tel:+972528373362" dir="ltr">052-837-3362</a>.
+          אפשר לבקש לעיין במידע שנשמר עליך, לתקן אותו או למחוק אותו, דרך <Link to="/contact">טופס הפנייה</Link>.
         </p>
         <p>
-          <strong>הסרה בכל עת:</strong> אפשר להשיב "הסר" לכל מייל מאיתנו או לכתוב לנו ב‑<bdi>WhatsApp</bdi>. נפסיק לפנות אליך ונמחק את פרטיך,
+          <strong>הסרה בכל עת:</strong> אפשר להשיב "הסר" לכל מייל מאיתנו או לכתוב לנו בטופס הפנייה. נפסיק לפנות אליך ונמחק את פרטיך,
           כולל העותק ב‑<bdi>Web3Forms</bdi>, אלא אם החוק מחייב לשמור אותם.
         </p>
         <p className="legal-date">עודכן לאחרונה: 24 בדצמבר 2026</p>
