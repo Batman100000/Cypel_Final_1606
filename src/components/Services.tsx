@@ -14,7 +14,7 @@ const Services = () => {
       <div className="shell">
         <h2 className="section-title">Security services, from strategy to audit</h2>
 
-        {/* One circuit line runs through all four groups and fills as you scroll */}
+        {/* One circuit line runs through all the groups and fills as you scroll */}
         <div ref={ref} className="relative mt-12 space-y-14 ps-8 md:mt-20 md:space-y-24 md:ps-14">
           <div aria-hidden="true" className="absolute bottom-0 start-[5px] top-3 w-0.5 bg-border">
             <motion.div className="h-full w-full origin-top bg-primary" style={{ scaleY: scrollYProgress }} />

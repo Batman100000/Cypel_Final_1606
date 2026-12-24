@@ -6,7 +6,7 @@ import { LINKEDIN_URL, WEB3FORMS_KEY, WHATSAPP_URL } from "@/lib/site";
 
 const Captcha = lazy(() => import("./Captcha"));
 
-const TOPICS = ["vCISO & risk", "Compliance & certifications", "Privacy & DPO", "Security awareness", "AI or cloud security", "Something else"];
+const TOPICS = ["vCISO & risk", "Penetration testing & secure code", "Compliance & certifications", "Privacy & DPO", "Security awareness", "AI or cloud security", "Something else"];
 
 type Status = "idle" | "sending" | "sent" | "failed" | "captcha";
 type Errors = { name?: string; email?: string };

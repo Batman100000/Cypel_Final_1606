@@ -47,7 +47,7 @@ const ServicesMenu = () => {
         className="absolute inset-x-0 top-full max-h-[calc(100svh-4.5rem)] overflow-y-auto border-y border-border bg-background shadow-xl"
       >
         <div className="shell py-7">
-          <ul className="grid grid-cols-2 gap-x-8 gap-y-6 lg:grid-cols-4">
+          <ul className="grid grid-cols-2 gap-x-6 gap-y-5 lg:grid-cols-3 xl:grid-cols-5">
             {SERVICE_GROUPS.map((g) => (
               <li key={g.id}>
                 <a href={`#${g.id}`} onClick={close} className="block py-1 font-display text-lg font-bold leading-snug tracking-tight hover:text-primary">

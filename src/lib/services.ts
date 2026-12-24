@@ -4,11 +4,24 @@ export const SERVICE_GROUPS = [
     id: "leadership",
     title: "Leadership & risk",
     services: [
-      { title: "vCISO Services", description: "Strategic security leadership on demand. Develop security roadmaps, manage risk posture, and provide executive-level guidance." },
+      { title: "CISO as a Service (vCISO)", description: "Strategic security leadership on demand. Develop security roadmaps, manage risk posture, and provide executive-level guidance." },
       { title: "Risk & Security Strategy", description: "Strategic recommendations aligned with business objectives and growth plans, translating risk into board-level decisions." },
       { title: "Risk Assessment", description: "Structured risk assessments aligned with NIST, ISO 31000, and industry frameworks, quantifying exposure and prioritizing remediation." },
       { title: "Third-Party Risk Management", description: "Build and lead enterprise TPRM programs from the ground up, achieving significant cost savings and risk reduction." },
-      { title: "Incident Response Planning", description: "Formal incident response plans, crisis management workflows, and leadership exercises, so everyone knows their role before an incident." },
+      { title: "Incident Response", description: "Formal incident response plans, crisis management workflows, and leadership exercises, so everyone knows their role before an incident." },
+      { title: "Ransomware Readiness", description: "Find the gaps ransomware exploits, from access and backups to recovery, and rehearse the decisions you would face in a real attack." },
+    ],
+  },
+  {
+    id: "testing",
+    title: "Testing & secure code",
+    services: [
+      { title: "Penetration Testing", description: "Controlled attacks on your applications, APIs, and networks, with findings ranked by business risk and clear steps to fix them." },
+      { title: "Cloud Penetration Testing", description: "Test your cloud environment the way an attacker would: identities, permissions, exposed services, and paths to sensitive data." },
+      { title: "AI Penetration Testing", description: "Test AI apps, chatbots, and agents for prompt injection, data leakage, and unsafe actions." },
+      { title: "Red Team", description: "Goal-based attack simulations across people, processes, and technology that show how well you detect and respond." },
+      { title: "SSDLC Consulting", description: "Build security into every stage of development, from requirements and threat modeling to release." },
+      { title: "Code Review", description: "Security review of your source code to find vulnerabilities before release, with practical fixes for developers." },
     ],
   },
   {
