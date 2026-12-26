@@ -43,7 +43,7 @@ const Header = () => {
         </nav>
 
         <div className="flex items-center gap-1 md:gap-2">
-          <ThemeToggle />
+          <ThemeToggle menuClassName="max-md:-end-16" />
           <a href="#contact" onClick={() => setOpen(false)} className="btn btn-primary !min-h-11 !px-4 !text-base sm:!px-5">
             Book a call
           </a>

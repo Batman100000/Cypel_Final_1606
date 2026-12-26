@@ -1,10 +1,14 @@
 // Sets the theme before first paint. A separate file, so the security policy can block inline scripts.
-window.__setTheme = function (dark) {
-  document.documentElement.classList.toggle("dark", dark);
-  document.querySelector('meta[name="theme-color"]').content = dark ? "#13071d" : "#fcfbfe";
+// Themes: "dark" (purple, the default), "blue" (dark blue), "light".
+window.__setTheme = function (theme) {
+  var root = document.documentElement;
+  root.classList.toggle("dark", theme !== "light");
+  root.classList.toggle("blue", theme === "blue");
+  document.querySelector('meta[name="theme-color"]').content =
+    theme === "light" ? "#fcfbfe" : theme === "blue" ? "#071222" : "#13071d";
 };
 (function () {
   var saved = null;
   try { saved = localStorage.getItem("cypel-theme"); } catch (e) {}
-  window.__setTheme(saved !== "light");
+  window.__setTheme(saved === "light" || saved === "blue" ? saved : "dark");
 })();

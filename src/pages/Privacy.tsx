@@ -20,7 +20,7 @@ const Privacy = () => (
         <li><strong>When you use the contact form:</strong> your name, email address, topic and message are delivered to our inbox by the form service Web3Forms, which also keeps a copy.</li>
         <li><strong>When you contact us</strong> on WhatsApp, LinkedIn or by phone: the details you choose to send. Those services also process your data under their own policies.</li>
         <li><strong>When you browse:</strong> our hosting provider, Vercel, processes technical data such as your IP address and browser type to deliver and secure the site.</li>
-        <li><strong>On your device:</strong> your light or dark theme choice, and the times of recent form messages to limit spam, stored in your browser. They are not sent to us.</li>
+        <li><strong>On your device:</strong> your color theme choice, and the times of recent form messages to limit spam, stored in your browser. They are not sent to us.</li>
       </ul>
       <p>We do not use advertising or analytics cookies, and we do not sell personal data.</p>
 

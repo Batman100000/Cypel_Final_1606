@@ -23,7 +23,7 @@ const Accessibility = () => (
       <ul>
         <li>Full keyboard navigation, with a clear focus indicator and a link that skips straight to the content.</li>
         <li>Semantic headings and text alternatives for screen readers.</li>
-        <li>Suitable color contrast in light and dark mode, with a button to switch between them.</li>
+        <li>Suitable color contrast in the light, dark purple and dark blue themes, with a menu to switch between them.</li>
         <li>A layout that adapts to mobile phones and to larger text in the browser.</li>
         <li>No animations when your device is set to reduce motion.</li>
       </ul>
