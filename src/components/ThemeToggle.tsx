@@ -3,8 +3,8 @@ import { Check, Palette } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const THEMES: { id: Theme; label: string; swatch: string }[] = [
-  { id: "dark", label: "Dark purple", swatch: "linear-gradient(135deg, #13071d 50%, #d58efb 50%)" },
   { id: "blue", label: "Dark blue", swatch: "linear-gradient(135deg, #071222 50%, #74b6fb 50%)" },
+  { id: "dark", label: "Dark purple", swatch: "linear-gradient(135deg, #13071d 50%, #d58efb 50%)" },
   { id: "light", label: "Light", swatch: "linear-gradient(135deg, #fcfbfe 50%, #7a16b6 50%)" },
 ];
 
