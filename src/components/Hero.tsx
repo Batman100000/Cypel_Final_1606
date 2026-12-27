@@ -28,7 +28,7 @@ const Hero = () => (
         <CircuitTraces className="absolute left-1/2 top-1/2 w-full max-w-none -translate-x-1/2 -translate-y-1/2 md:w-[130%]" />
         <img
           src={emblem}
-          alt="Cypel emblem: a purple apple etched with circuit lines around a phoenix shield"
+          alt="Cypel emblem: circuit lines around a phoenix shield"
           width={470}
           height={450}
           fetchPriority="high"

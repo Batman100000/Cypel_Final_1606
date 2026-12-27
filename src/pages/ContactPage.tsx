@@ -16,7 +16,7 @@ const ContactPage = () => (
     <header className="border-b border-border">
       <div className="shell flex h-16 items-center justify-between md:h-[4.5rem]">
         <Link to="/" aria-label="Cypel homepage" className="flex min-h-11 items-center gap-2.5">
-          <img src={mark} alt="" width={125} height={144} className="emblem h-9 w-auto md:h-10" />
+          <img src={mark} alt="" width={125} height={105} className="emblem h-7 w-auto md:h-8" />
           <span className="font-display text-xl font-bold tracking-tight ">Cypel</span>
         </Link>
         <ThemeToggle />
