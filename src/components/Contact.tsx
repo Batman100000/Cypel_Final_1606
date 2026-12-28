@@ -1,6 +1,6 @@
 import { Linkedin, MessageCircle } from "lucide-react";
 import LeadForm from "./LeadForm";
-import { LINKEDIN_URL, WEB3FORMS_KEY, WHATSAPP_URL } from "@/lib/site";
+import { CONTACT_FORM, LINKEDIN_URL, WHATSAPP_URL } from "@/lib/site";
 
 /** page: the section is the whole /contact page, so its heading is the h1. */
 const Contact = ({ page = false }: { page?: boolean }) => {
@@ -14,7 +14,7 @@ const Contact = ({ page = false }: { page?: boolean }) => {
             Let's secure your business
           </Heading>
           <p className="mt-3 max-w-[34rem] text-lg leading-normal text-muted-foreground md:mt-4">
-            Ready to strengthen your security posture? Message us on WhatsApp or LinkedIn{WEB3FORMS_KEY && ", or send the form"} and we'll get back to you.
+            Ready to strengthen your security posture? Message us on WhatsApp or LinkedIn{CONTACT_FORM && ", or send the form"} and we'll get back to you.
           </p>
           <div className="mt-5 flex flex-col gap-2.5 sm:flex-row md:flex-col md:items-start lg:flex-row">
             <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="btn btn-quiet !min-h-11 !px-5 !text-base">
@@ -27,7 +27,7 @@ const Contact = ({ page = false }: { page?: boolean }) => {
             </a>
           </div>
         </div>
-        {WEB3FORMS_KEY && <LeadForm />}
+        {CONTACT_FORM && <LeadForm />}
       </div>
     </section>
   );

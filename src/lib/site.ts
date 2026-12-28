@@ -1,11 +1,8 @@
 export const WHATSAPP_URL = "https://wa.me/972528373362";
 export const LINKEDIN_URL = "https://www.linkedin.com/in/asaf-apelbaum-cybersecurityai/";
 
-/**
- * Saved as CYPE in Vercel (see vite.config.ts), never in this repository. The browser still
- * receives it: it can only send messages to our inbox and does not reveal the address.
- */
-export const WEB3FORMS_KEY: string | undefined = import.meta.env.VITE_WEB3FORMS_KEY;
+/** Whether the site was built with a form key. The key itself never reaches this code: see api/lead.ts. */
+export const CONTACT_FORM = import.meta.env.VITE_CONTACT_FORM === "on";
 
 export const NAV_LINKS = [
   { label: "About", href: "#about" },

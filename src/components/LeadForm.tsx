@@ -1,29 +1,38 @@
-import { FormEvent, lazy, Suspense, useRef, useState } from "react";
+import { FormEvent, lazy, Suspense, useEffect, useRef, useState } from "react";
+import { initBotId } from "botid/client/core";
 import { Send } from "lucide-react";
 import { Link } from "react-router-dom";
-import { allowSend } from "@/lib/rate-limit";
-import { LINKEDIN_URL, WEB3FORMS_KEY, WHATSAPP_URL } from "@/lib/site";
+import { LINKEDIN_URL, WHATSAPP_URL } from "@/lib/site";
 
 const Captcha = lazy(() => import("./Captcha"));
 
 const TOPICS = ["vCISO & risk", "Penetration testing & secure code", "Compliance & certifications", "Privacy & DPO", "Security awareness", "AI or cloud security", "Something else"];
 
-type Status = "idle" | "sending" | "sent" | "failed" | "captcha";
+type Status = "idle" | "sending" | "captcha" | "sent" | "failed" | "links" | "limit";
 type Errors = { name?: string; email?: string };
 
 const OPT_OUT = 'You can opt out at any time: reply "opt out" to any email from us and we will stop contacting you and delete your details.';
 
 const inlineLink = "font-semibold text-primary underline underline-offset-4";
 
+let botCheckOn = false;
+
 const LeadForm = () => {
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<Errors>({});
   const formRef = useRef<HTMLFormElement>(null);
-  const captchaToken = useRef("");
+  /** The checked message and the key to send it with, held while the visitor completes the captcha. */
+  const ready = useRef<Record<string, string> | null>(null);
+
+  useEffect(() => {
+    if (botCheckOn) return;
+    botCheckOn = true;
+    initBotId({ protect: [{ path: "/api/lead", method: "POST", advancedOptions: { checkLevel: "basic" } }] });
+  }, []);
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (status === "sending") return;
+    if (status === "sending" || status === "captcha") return;
     const form = e.currentTarget;
     const data = new FormData(form);
     const value = (key: string) => String(data.get(key) ?? "").trim();
@@ -40,20 +49,32 @@ const LeadForm = () => {
       return;
     }
 
-    // Hidden field that people never see; bots fill it in.
-    if (value("website")) {
-      setStatus("sent");
-      return;
+    const lead = { name: value("name"), email: value("email"), topic: value("topic"), message: value("message") };
+    setStatus("sending");
+    try {
+      // "website" is a hidden field that people never see; bots fill it in.
+      const res = await fetch("/api/lead", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...lead, website: value("website") }),
+        signal: AbortSignal.timeout(15000),
+      });
+      const result = await res.json();
+      if (res.ok && result.key) {
+        ready.current = { ...lead, access_key: result.key };
+        setStatus("captcha");
+      } else {
+        setStatus(result.error === "links" || result.error === "limit" ? result.error : "failed");
+      }
+    } catch {
+      setStatus("failed");
     }
+  };
 
-    // Each solved captcha is good for one message.
-    const token = captchaToken.current;
-    captchaToken.current = "";
-    if (!allowSend() && !token) {
-      setStatus("captcha");
-      return;
-    }
-
+  const send = async (token: string) => {
+    const lead = ready.current;
+    ready.current = null;
+    if (!lead) return;
     setStatus("sending");
     try {
       // JSON, not FormData: for FormData Web3Forms answers with an HTML page.
@@ -61,21 +82,18 @@ const LeadForm = () => {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
-          access_key: WEB3FORMS_KEY,
-          subject: `New lead: ${value("name")}`,
+          ...lead,
+          message: lead.message || "(no details)",
+          subject: `New lead: ${lead.name}`,
           from_name: "Cypel website",
-          name: value("name"),
-          email: value("email"),
-          topic: value("topic"),
-          message: value("message") || "(no details)",
           disclaimer: OPT_OUT,
-          ...(token && { "h-captcha-response": token }),
+          "h-captcha-response": token,
         }),
         signal: AbortSignal.timeout(15000),
       });
       const result = await res.json();
       if (!res.ok || !result.success) throw new Error();
-      form.reset();
+      formRef.current?.reset();
       setStatus("sent");
     } catch {
       setStatus("failed");
@@ -112,17 +130,18 @@ const LeadForm = () => {
         </div>
       </div>
 
-      <button type="submit" aria-disabled={status === "sending"} className="btn btn-primary mt-4 !min-h-12 w-full !px-4 aria-disabled:opacity-70">
+      <button type="submit" aria-disabled={status === "sending" || status === "captcha"} className="btn btn-primary mt-4 !min-h-12 w-full !px-4 aria-disabled:opacity-70">
         <Send aria-hidden="true" className="h-5 w-5" />
         {status === "sending" ? "Sending…" : "Send"}
       </button>
 
       <div role="status" className="text-base [&>p]:mt-3">
         {status === "sent" && <p className="font-semibold">Thanks, your message was sent. We'll get back to you soon.</p>}
-        {status === "captcha" && <p>You've sent several messages in a short time. Complete this check to send another.</p>}
-        {status === "failed" && (
+        {status === "captcha" && <p className="font-semibold">Last step: confirm you're human and your message is sent.</p>}
+        {status === "links" && <p>Please keep links to one at most, with no HTML, then send again.</p>}
+        {(status === "failed" || status === "limit") && (
           <p>
-            Your message wasn't sent. Please reach us on{" "}
+            {status === "limit" ? "Too many messages were sent just now." : "Your message wasn't sent."} Please reach us on{" "}
             <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className={inlineLink}>WhatsApp</a> or{" "}
             <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className={inlineLink}>LinkedIn</a>.
             Your details are still here if you want to try again.
@@ -132,13 +151,7 @@ const LeadForm = () => {
       {status === "captcha" && (
         <div className="mt-4 min-h-[5rem]">
           <Suspense fallback={null}>
-            <Captcha
-              onVerify={(token) => {
-                captchaToken.current = token;
-                formRef.current?.requestSubmit();
-              }}
-              onError={() => setStatus("failed")}
-            />
+            <Captcha onVerify={send} onError={() => setStatus("failed")} />
           </Suspense>
         </div>
       )}
